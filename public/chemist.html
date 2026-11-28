@@ -864,9 +864,11 @@
 
     <!-- JAVASCRIPT LOGIC (Preserved & Enhanced) -->
     <script>
-        const API_URL = (window.location.port !== '3001' && window.location.protocol !== 'file:') 
-            ? `${window.location.protocol}//${window.location.hostname}:3001` 
-            : (window.location.protocol === 'file:' ? 'http://localhost:3001' : '');
+        const API_URL = (window.location.protocol === 'file:')
+            ? 'http://localhost:3001'
+            : ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port && window.location.port !== '3001')
+                ? `${window.location.protocol}//${window.location.hostname}:3001`
+                : '';
         let voiceHistory = []; // Globally accessible for chat and voice assistants
         let inventoryData = [];
         const DISCLAIMER_HTML = `
