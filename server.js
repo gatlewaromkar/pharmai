@@ -264,7 +264,7 @@ const GROQ_KEYS = [
   process.env.GROQ_API_KEY_2,
 ].filter((k) => k);
 
-const GROQ_MODELS = ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"];
+const GROQ_MODELS = ["qwen/qwen3.8-27b", "openai/gpt-oss-20b", "openai/gpt-oss-120b"];
 
 /**
  * Robust JSON extraction utility to handle AI "chattiness"
@@ -311,7 +311,7 @@ async function askGroq(prompt, jsonMode = true, agentName = "PharmAI-Agent", par
         const generation = trace.generation({
           name: `${agentName}-Generation`,
           model: modelName,
-          modelParameters: { temperature: 0.4, max_tokens: 1500 },
+          modelParameters: { temperature: 0.4, max_tokens: 2048 },
           input: prompt,
         });
 
@@ -321,7 +321,7 @@ async function askGroq(prompt, jsonMode = true, agentName = "PharmAI-Agent", par
             messages: [{ role: "user", content: prompt }],
             model: modelName,
             temperature: 0.4,
-            max_tokens: 1500,
+            max_tokens: 2048,
             response_format: jsonMode ? { type: "json_object" } : undefined,
           };
 
@@ -385,13 +385,13 @@ async function askGeminiText(
 
   const generation = trace.generation({
     name: `${agentName}-Gemini-Text-Generation`,
-    model: "gemini-2.0-flash",
+    model: "gemini-3.8-flash",
     input: prompt,
   });
 
   try {
     const model = genAI.getGenerativeModel({
-      model: "gemini-2.0-flash",
+      model: "gemini-3.8-flash",
       generationConfig: jsonMode
         ? { responseMimeType: "application/json" }
         : {},
@@ -414,7 +414,7 @@ async function askGeminiText(
   }
 }
 
-// --- MASTER AGENTIC BRAIN: GROQ ONLY (Gemini removed due to quota) ---
+// --- MASTER AGENTIC BRAIN: GROQ PRIMARY + GEMINI FALLBACK ---
 async function askAgentBrain(
   prompt,
   jsonMode = true,
@@ -432,6 +432,17 @@ async function askAgentBrain(
     throw new Error("Groq returned no result");
   } catch (groqErr) {
     console.error(`❌ Groq failed for ${agentName}: ${groqErr.message}`);
+    if (genAI) {
+      try {
+        console.log(`🧠 [AGENT BRAIN] Falling back to Gemini for ${agentName}...`);
+        const gemResult = await askGeminiText(prompt, jsonMode, agentName, parent);
+        if (gemResult) {
+          return jsonMode ? cleanAIJSON(gemResult) : gemResult;
+        }
+      } catch (gemErr) {
+        console.error(`❌ Gemini fallback failed for ${agentName}: ${gemErr.message}`);
+      }
+    }
     throw new Error("AI Engine is currently offline. Please try again.");
   }
 }
@@ -545,7 +556,7 @@ async function askGeminiVision(
     input: prompt,
   });
 
-  const visionModel = "gemini-2.0-flash"; // Optimized for medical document OCR in 2026
+  const visionModel = "gemini-3.8-flash"; // Optimized for medical document OCR
 
   const generation = trace.generation({
     name: `${agentName}-Gemini-Vision-Generation`,
@@ -2365,7 +2376,6 @@ app.post(
             4. DO NOT halluncinate or give examples.`;
 
         let visionEngine = "none";
-        // Groq Vision only (Gemini removed due to quota limits)
         try {
           prescriptionText = await askGroqVision(
             visionPrompt, base64Image, req.file.mimetype, "Rx-Scanner-Agent", workflowTrace
@@ -2373,9 +2383,17 @@ app.post(
           visionEngine = "Groq-Llama-Vision";
           visionSpan.event({ name: "CoT: Groq Vision APPROVED", metadata: { decision: "SUCCESS", engine: "Groq", reasoning: "Groq Vision successfully extracted text from the prescription image." } });
         } catch (visionErr) {
-          visionSpan.event({ name: "CoT: Groq Vision FAILED", metadata: { decision: "ERROR", error: visionErr.message, reasoning: "Vision analysis failed. Please try again with a clearer image." } });
-          visionSpan.end({ level: "ERROR", statusMessage: "Vision engine failed" });
-          throw new Error("Vision analysis failed. Please try with a clearer image.");
+          try {
+            prescriptionText = await askGeminiVision(
+              visionPrompt, base64Image, req.file.mimetype, "Rx-Scanner-Agent", workflowTrace
+            );
+            visionEngine = "Gemini-Vision";
+            visionSpan.event({ name: "CoT: Gemini Vision FALLBACK APPROVED", metadata: { decision: "SUCCESS", engine: "Gemini" } });
+          } catch (gemVisionErr) {
+            visionSpan.event({ name: "CoT: Vision FAILED", metadata: { decision: "ERROR", error: gemVisionErr.message, reasoning: "Vision analysis failed. Please try again with a clearer image." } });
+            visionSpan.end({ level: "ERROR", statusMessage: "Vision engine failed" });
+            throw new Error("Vision analysis failed. Please try with a clearer image.");
+          }
         }
         
         visionSpan.end({ 
