@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmAI — Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Outfit',sans-serif; }
+        body {
+            min-height:100vh; background:#020617;
+            display:flex; align-items:center; justify-content:center;
+            padding:24px; position:relative; overflow:hidden;
+        }
+        body::before {
+            content:''; position:fixed; inset:0;
+            background:
+                radial-gradient(ellipse 60% 50% at 20% 20%, rgba(var(--accent-rgb),0.1) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(99,102,241,0.1) 0%, transparent 60%);
+            animation: bgPulse 6s ease-in-out infinite alternate;
+        }
+        @keyframes bgPulse { 0%{opacity:0.6;} 100%{opacity:1;} }
+
+        .card {
+            background:rgba(10,15,30,0.9); backdrop-filter:blur(24px);
+            border:1px solid rgba(255,255,255,0.08); border-radius:28px;
+            padding:40px; width:100%; max-width:480px;
+            box-shadow:0 32px 64px rgba(0,0,0,0.5);
+            position:relative; z-index:10;
+        }
+
+        .input-field {
+            width:100%; padding:12px 16px; background:rgba(255,255,255,0.04);
+            border:1px solid rgba(255,255,255,0.08); border-radius:12px;
+            color:white; font-size:14px; font-weight:500; outline:none; transition:all 0.2s;
+        }
+        .input-field:focus { border-color:var(--accent); background:rgba(var(--accent-rgb),0.05); }
+
+        .btn-primary {
+            width:100%; padding:14px; background:var(--accent);
+            border:none; border-radius:14px; color:white !important;
+            font-weight:800; font-size:15px; cursor:pointer; transition:all 0.3s;
+        }
+        .btn-primary:hover { opacity:0.9; transform:translateY(-1px); box-shadow:0 12px 24px rgba(var(--accent-rgb),0.3); }
+
+        .tab-btn { flex:1; padding:10px; font-weight:700; font-size:13px; border-radius:10px; transition:all 0.2s; color:#94a3b8; }
+        .tab-btn.active { background:rgba(var(--accent-rgb),0.2); color:white !important; border: 1px solid rgba(var(--accent-rgb), 0.3); }
+        .tab-btn:hover:not(.active) { color: white; background: rgba(255,255,255,0.05); }
+
+        .error-msg { background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); border-radius:10px; padding:10px 14px; font-size:12px; color:#f87171; font-weight:600; }
+        .success-msg { background:rgba(45,212,191,0.1); border:1px solid rgba(45,212,191,0.2); border-radius:10px; padding:10px 14px; font-size:12px; color:#2dd4bf; font-weight:600; }
+
+        :root[role="patient"] { --accent:#2dd4bf; --accent-rgb:45,212,191; }
+        :root[role="chemist"] { --accent:#818cf8; --accent-rgb:129,140,248; }
+        :root[role="supplier"] { --accent:#fbbf24; --accent-rgb:251,191,36; }
+    </style>
+</head>
+<body class="animate__animated animate__fadeIn">
+    <div class="card">
+        <!-- Back Link -->
+        <a href="index.html" class="text-[10px] font-black uppercase tracking-widest text-gray-600 hover:text-white mb-6 inline-flex items-center gap-1 transition">
+            <i class="fa-solid fa-arrow-left"></i> Change Role
+        </a>
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div id="roleIcon" style="width:56px;height:56px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:var(--accent);">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <h1 id="roleTitle" class="text-2xl font-black text-white mb-1 uppercase tracking-tight">Portal Access</h1>
+            <p id="roleSubtitle" class="text-xs text-gray-500 font-bold uppercase tracking-wider">Please login to continue</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-2 p-1 mb-6 bg-white/5 border border-white/10 rounded-xl">
+            <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <!-- Messages -->
+        <div id="authMsg" class="mb-4 hidden"></div>
+
+        <!-- FORM: LOGIN -->
+        <div id="loginForm">
+            <div class="space-y-4 mb-6">
+                <div>
+                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block mb-1.5 ml-1">Phone / Email</label>
+                    <input type="text" id="loginUser" class="input-field" placeholder="Enter credentials">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block mb-1.5 ml-1">Password</label>
+                    <input type="password" id="loginPass" class="input-field" placeholder="••••••••">
+                </div>
+            </div>
+            <button class="btn-primary" onclick="doAuth('login')" id="loginBtn">Access Portal</button>
+        </div>
+
+        <!-- FORM: SIGNUP -->
+        <div id="signupForm" class="hidden">
+            <div class="space-y-3 mb-6">
+                <div>
+                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block mb-1 ml-1">Full Name</label>
+                    <input type="text" id="signupName" class="input-field" placeholder="Your name">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block mb-1 ml-1">Mobile</label>
+                        <input type="tel" id="signupPhone" class="input-field" placeholder="9876543210">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block mb-1 ml-1">Email</label>
+                        <input type="email" id="signupEmail" class="input-field" placeholder="your@email.com">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block mb-1 ml-1">Password</label>
+                    <input type="password" id="signupPass" class="input-field" placeholder="Min 6 characters">
+                </div>
+            </div>
+            <button class="btn-primary" onclick="doAuth('signup')" id="signupBtn">Create Account</button>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const CURRENT_ROLE = params.get('role') || 'patient';
+        document.documentElement.setAttribute('role', CURRENT_ROLE);
+
+        // UI Setup
+        const ROLE_DEFS = {
+            patient: { title: 'Patient', icon: 'fa-user-injured', color: '#2dd4bf', page: 'patient.html' },
+            chemist: { title: 'Chemist', icon: 'fa-house-medical', color: '#818cf8', page: 'chemist.html' },
+            supplier: { title: 'Supplier', icon: 'fa-truck-fast', color: '#fbbf24', page: 'supplier.html' }
+        };
+
+        const def = ROLE_DEFS[CURRENT_ROLE];
+        document.getElementById('roleTitle').textContent = def.title + ' Portal';
+        document.getElementById('roleIcon').innerHTML = `<i class="fa-solid ${def.icon}"></i>`;
+
+        function switchTab(tab) {
+            document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('signupForm').classList.toggle('hidden', tab !== 'signup');
+            document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+            document.getElementById('signupTab').classList.toggle('active', tab === 'signup');
+            clearMsg();
+        }
+
+        function showMsg(msg, type='error') {
+            const el = document.getElementById('authMsg');
+            el.className = type === 'error' ? 'mb-4 error-msg' : 'mb-4 success-msg';
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+        function clearMsg() { document.getElementById('authMsg').classList.add('hidden'); }
+
+        async function doAuth(type) {
+            clearMsg();
+            const btnId = type + 'Btn';
+            const btn = document.getElementById(btnId);
+            const originalText = btn.textContent;
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Processing...';
+
+            try {
+                let body = {};
+                if(type === 'login') {
+                    body = {
+                        username: document.getElementById('loginUser').value.trim(),
+                        password: document.getElementById('loginPass').value,
+                        role: CURRENT_ROLE
+                    };
+                } else {
+                    body = {
+                        name: document.getElementById('signupName').value.trim(),
+                        phone: document.getElementById('signupPhone').value.trim(),
+                        email: document.getElementById('signupEmail').value.trim(),
+                        password: document.getElementById('signupPass').value,
+                        role: CURRENT_ROLE
+                    };
+                }
+
+                if(!body.password) throw new Error('Password is required');
+
+                const r = await fetch('/api/' + type, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(body)
+                });
+                const d = await r.json();
+
+                if(!r.ok) throw new Error(d.message || 'Authentication failed');
+
+                localStorage.setItem('pharmai_token', d.token);
+                localStorage.setItem('pharmai_user', JSON.stringify(d.user));
+                localStorage.setItem('pharmai_role', CURRENT_ROLE);
+
+                showMsg('✅ Authentication successful!', 'success');
+                setTimeout(() => { window.location.href = def.page; }, 800);
+
+            } catch(e) {
+                showMsg('❌ ' + e.message);
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+    </script>
+</body>
+</html>

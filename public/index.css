@@ -1,0 +1,483 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* =====================================================
+   PHARMAI PREMIUM DESIGN SYSTEM v3.0
+   ===================================================== */
+:root {
+    --primary: #2dd4bf;
+    --primary-glow: rgba(45, 212, 191, 0.35);
+    --primary-deep: #0d9488;
+    --secondary: #818cf8;
+    --secondary-glow: rgba(129, 140, 248, 0.35);
+    --accent: #fb7185;
+    --accent-glow: rgba(251, 113, 133, 0.35);
+    --gold: #fbbf24;
+    --dark: #020617;
+    --dark-2: #0a0f1e;
+    --panel: rgba(10, 15, 30, 0.7);
+    --panel-hover: rgba(15, 23, 42, 0.85);
+    --border: rgba(255, 255, 255, 0.07);
+    --border-bright: rgba(255, 255, 255, 0.15);
+    --text-muted: #64748b;
+    --sidebar-w: 240px;
+}
+
+/* =====================================================
+   BASE & ANIMATED BACKGROUND
+   ===================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--dark);
+    color: #e2e8f0;
+    overflow: hidden;
+    height: 100vh;
+    position: relative;
+}
+
+/* Animated mesh gradient background */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 50% at 0% 0%, rgba(20, 184, 166, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 50% 0%, rgba(251, 113, 133, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: meshPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes meshPulse {
+    0% { opacity: 0.7; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Grid overlay */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Make sure content is above pseudo-elements */
+#app, header, aside, main, .fixed { position: relative; z-index: 1; }
+
+/* =====================================================
+   SCROLLBAR
+   ===================================================== */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(45, 212, 191, 0.2); border-radius: 20px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* =====================================================
+   GLASSMORPHISM PANELS
+   ===================================================== */
+.glass-panel {
+    background: var(--panel);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+    border-color: var(--border-bright);
+    background: var(--panel-hover);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+.glass-sidebar {
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border-right: 1px solid var(--border);
+    box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+}
+
+/* =====================================================
+   METRIC CARDS - Premium glow effect
+   ===================================================== */
+.metric-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.04), transparent 70%);
+    transform: translate(30%, -30%);
+    pointer-events: none;
+}
+
+.metric-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+}
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+.nav-item {
+    position: relative;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--text-muted);
+    border-radius: 10px;
+}
+
+.nav-item:hover {
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateX(3px);
+}
+
+.nav-item.active {
+    color: var(--primary);
+    background: linear-gradient(90deg, rgba(45, 212, 191, 0.1), rgba(45, 212, 191, 0.03));
+    font-weight: 600;
+}
+
+.nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    height: 60%;
+    width: 3px;
+    background: linear-gradient(180deg, var(--primary), var(--primary-deep));
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 12px var(--primary-glow), 0 0 24px var(--primary-glow);
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+.btn-primary {
+    background: linear-gradient(135deg, #14b8a6 0%, #0d9488 50%, #0f766e 100%);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--primary-glow), 0 0 0 1px rgba(45,212,191,0.3);
+}
+.btn-primary:active { transform: translateY(0); }
+
+/* =====================================================
+   AGENT QUICK ACTION BUTTONS
+   ===================================================== */
+.agent-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.agent-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.05), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.agent-btn:hover::before { opacity: 1; }
+
+.agent-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* =====================================================
+   TYPOGRAPHY
+   ===================================================== */
+h1, h2, h3, h4 {
+    letter-spacing: -0.03em;
+    font-weight: 800;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(160deg, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* =====================================================
+   STATUS BADGES
+   ===================================================== */
+.status-badge {
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-live {
+    background: rgba(45, 212, 191, 0.1);
+    color: var(--primary);
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.1);
+}
+
+.status-ok { background: rgba(16, 185, 129, 0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+.status-low { background: rgba(251, 113, 133, 0.1); color: var(--accent); border: 1px solid rgba(251,113,133,0.25); }
+.status-warn { background: rgba(251, 191, 36, 0.1); color: var(--gold); border: 1px solid rgba(251,191,36,0.25); }
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 5px var(--primary-glow); }
+    50% { box-shadow: 0 0 20px var(--primary-glow), 0 0 40px rgba(45,212,191,0.1); }
+}
+
+@keyframes scanLine {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+}
+
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.6; }
+}
+
+.animate-float { animation: float 3.5s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+.animate-fade-slide { animation: fadeInSlide 0.5s ease forwards; }
+
+/* =====================================================
+   SHIMMER LOADING EFFECT
+   ===================================================== */
+.shimmer {
+    background: linear-gradient(90deg,
+        rgba(255,255,255,0.02) 0%,
+        rgba(255,255,255,0.06) 50%,
+        rgba(255,255,255,0.02) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s infinite;
+}
+
+/* =====================================================
+   LIVE DOT INDICATOR
+   ===================================================== */
+.live-dot {
+    width: 7px; height: 7px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: inline-block;
+    animation: dotPulse 1.5s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--primary-glow);
+}
+
+/* =====================================================
+   TABLE STYLES
+   ===================================================== */
+table tbody tr {
+    transition: background 0.2s;
+}
+table tbody tr:hover {
+    background: rgba(255,255,255,0.025);
+}
+
+/* =====================================================
+   INPUT / FORM STYLES
+   ===================================================== */
+input, textarea, select {
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    color: white;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.1);
+}
+
+/* =====================================================
+   CLINICAL CARD SHEEN
+   ===================================================== */
+.clinical-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.clinical-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+
+/* =====================================================
+   SIDEBAR LOGO GLOW
+   ===================================================== */
+.logo-glow {
+    filter: drop-shadow(0 0 12px var(--primary-glow));
+    transition: filter 0.3s;
+}
+.logo-glow:hover {
+    filter: drop-shadow(0 0 20px rgba(45,212,191,0.6));
+}
+
+/* =====================================================
+   CHAT WINDOW
+   ===================================================== */
+.chat-bubble-user {
+    background: linear-gradient(135deg, #14b8a6, #0891b2);
+    border-radius: 18px 18px 4px 18px;
+}
+
+.chat-bubble-ai {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px 18px 18px 4px;
+}
+
+/* =====================================================
+   SECTION TRANSITIONS
+   ===================================================== */
+section {
+    animation: fadeInSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* =====================================================
+   PREMIUM SCROLLBAR FOR MAIN CONTENT
+   ===================================================== */
+.overflow-y-auto::-webkit-scrollbar { width: 4px; }
+.overflow-y-auto::-webkit-scrollbar-thumb {
+    background: rgba(45, 212, 191, 0.15);
+    border-radius: 4px;
+}
+
+/* =====================================================
+   AI LEGAL DISCLAIMER STYLE
+   ===================================================== */
+.ai-disclaimer {
+    background: rgba(251, 191, 36, 0.05);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.ai-disclaimer i {
+    color: var(--gold);
+    margin-top: 3px;
+    font-size: 14px;
+}
+
+.ai-disclaimer p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: #94a3b8;
+    font-weight: 500;
+    margin: 0;
+}
+
+.ai-disclaimer b {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* =====================================================
+   SECTION NAVIGATION
+   ===================================================== */
+.section {
+    display: none;
+    width: 100%;
+}
+
+.section.active {
+    display: block !important;
+    animation: fadeInSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+#batchActionBar {
+    z-index: 1000 !important;
+    filter: drop-shadow(0 0 20px rgba(45, 212, 191, 0.4));
+}
+
+.animate-float-slow { animation: float 5s ease-in-out infinite; }

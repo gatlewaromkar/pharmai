@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmAI — Next-Gen Health Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary: #0d9488; /* Clinical Teal */
+            --secondary: #2563eb; /* Professional Medical Blue */
+            --bg: #f0f9ff; /* Soft Medical Blue-White */
+            --glass: rgba(255, 255, 255, 0.9);
+            --text-main: #1e293b;
+            --card-bg: white;
+            --border: rgba(15, 23, 42, 0.06);
+        }
+        body.dark {
+            --bg: #020617;
+            --text-main: #f8fafc;
+            --glass: rgba(15, 23, 42, 0.8);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Outfit',sans-serif; scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text-main); overflow-x: hidden; }
+
+        .bg-medical {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: var(--bg);
+            transition: background 0.5s ease;
+        }
+        body:not(.dark) .bg-medical {
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(13, 148, 136, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(37, 99, 235, 0.05) 0%, transparent 40%),
+                var(--bg);
+        }
+        body.dark .bg-medical {
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(13, 148, 136, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(37, 99, 235, 0.15) 0%, transparent 40%),
+                var(--bg);
+        }
+
+        .premium-border { border: 1px solid var(--border); }
+        .glass { background: var(--glass); backdrop-filter: blur(20px); border: 1px solid var(--border); }
+        
+        .nav-link { font-size: 13px; font-weight: 700; color: #64748b; transition: all 0.3s; letter-spacing: 0.5px; }
+        body.dark .nav-link { color: #94a3b8; }
+        .nav-link:hover { color: var(--primary); }
+
+        .hero-text { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; color: var(--secondary); letter-spacing: -2px; transition: color 0.3s; }
+        body.dark .hero-text { color: white; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0d9488, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        .neural-pulse {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(13, 148, 136, 0.1) 0%, transparent 60%);
+            animation: neuralPulse 8s infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes neuralPulse {
+            0% { transform: scale(0.8); opacity: 0.3; }
+            100% { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        .feature-card {
+            background: var(--card-bg); border-radius: 24px; padding: 32px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            color: var(--text-main);
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .portal-btn {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.2);
+            transition: all 0.3s;
+            color: white !important;
+        }
+        .portal-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(13, 148, 136, 0.3); }
+        .portal-link {
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+        .portal-link:hover {
+            background: rgba(13, 148, 136, 0.1) !important;
+            color: #0d9488 !important;
+        }
+        body.dark .portal-link {
+            color: #e2e8f0;
+        }
+
+        .med-card {
+            background: var(--card-bg); border-radius: 20px; overflow: hidden;
+            border: 1px solid var(--border); transition: all 0.4s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            color: var(--text-main);
+        }
+        .med-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
+
+        .impact-card {
+            background: var(--card-bg); border-left: 4px solid var(--primary); padding: 24px; border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            color: var(--text-main);
+        }
+
+        #themeToggle {
+            position: fixed; bottom: 32px; right: 32px; width: 56px; height: 56px; 
+            border-radius: 50%; z-index: 999; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        #themeToggle:hover { transform: scale(1.1) rotate(12deg); }
+        
+        .dark #themeToggle { background: #1e293b; color: #fbbf24; border: 1px solid rgba(255,255,255,0.1); }
+        #themeToggle:not(.dark) { background: white; color: #1e293b; border: 1px solid rgba(0,0,0,0.05); }
+
+        .text-slate-900, .text-slate-800, .text-slate-600, .text-slate-500 { transition: color 0.3s; }
+        body.dark .text-slate-900, body.dark .text-slate-800, body.dark .text-slate-600 { color: #cbd5e1; }
+        body.dark .text-slate-500 { color: #94a3b8; }
+        
+        /* Dark override for specific sections */
+        body.dark .bg-white { background: rgba(30, 41, 59, 0.5) !important; color: white !important; }
+        body.dark .border-slate-100, body.dark .border-slate-200 { border-color: rgba(255, 255, 255, 0.05) !important; }
+        body.dark .bg-slate-50 { background: rgba(15, 23, 42, 0.3) !important; }
+        body.dark .bg-slate-950 { background: #010409 !important; }
+        body.dark .bg-teal-50 { background: rgba(13, 148, 136, 0.1) !important; }
+    </style>
+</head>
+<body>
+    <div class="bg-medical"></div>
+    
+    <button id="themeToggle" onclick="toggleMainTheme()">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass p-3 px-6 rounded-2xl shadow-sm">
+            <div onclick="window.scrollTo({top:0, behavior:'smooth'})" class="flex items-center gap-3 cursor-pointer group">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center font-black text-white shadow-lg shadow-teal-500/10 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-notes-medical"></i>
+                </div>
+                <div class="text-xl font-black tracking-tighter text-slate-900">PHARM<span class="text-teal-600">AI</span></div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#features" class="nav-link">CLINICAL AGENTS</a>
+                <a href="#store" class="nav-link">PHARMACY</a>
+                <a href="#impact" class="nav-link">OUR IMPACT</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="relative group">
+                    <button class="portal-btn text-white px-6 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
+                        LOGIN PORTALS <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </button>
+                    <div class="absolute right-0 top-full mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                        <div class="glass rounded-xl overflow-hidden shadow-2xl p-2 border border-slate-200">
+                            <button onclick="enterPortal('patient')" class="w-full text-left p-4 rounded-lg portal-link text-xs font-bold flex items-center gap-3">
+                                <i class="fa-solid fa-user-injured text-teal-600"></i> Patient Dashboard
+                            </button>
+                            <button onclick="enterPortal('chemist')" class="w-full text-left p-4 rounded-lg portal-link text-xs font-bold flex items-center gap-3">
+                                <i class="fa-solid fa-hospital text-indigo-700"></i> Registered Chemist
+                            </button>
+                            <button onclick="enterPortal('supplier')" class="w-full text-left p-4 rounded-lg portal-link text-xs font-bold flex items-center gap-3">
+                                <i class="fa-solid fa-truck-medical text-amber-600"></i> Logistics Partner
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col items-center justify-center px-6 pt-24 relative overflow-hidden">
+        <div class="neural-pulse"></div>
+        <div class="text-center max-w-4xl animate__animated animate__fadeIn">
+            <div class="inline-flex items-center gap-2 mb-8 bg-teal-50 border border-teal-100 px-4 py-2 rounded-full">
+                <i class="fa-solid fa-circle-check text-teal-600 text-[10px]"></i>
+                <span class="text-[10px] font-black uppercase tracking-widest text-teal-700">Certified Medical AI Intelligence</span>
+            </div>
+            
+            <h1 class="hero-text font-extrabold mb-8 animate__animated animate__fadeInDown">
+                Precision Care, <br>
+                <span class="gradient-text italic">Simplified by Intelligence.</span>
+            </h1>
+            
+            <p class="text-slate-600 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed mb-12 animate__animated animate__fadeInUp" style="animation-delay: 0.3s">
+                Empowering pharmacies and patients with clinical-grade AI agents for safer, faster, and more accessible healthcare. Build on specialized Neural Orchestration.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <button onclick="enterPortal('patient')" class="portal-btn text-white px-10 py-4 rounded-2xl font-black text-sm shadow-xl shadow-teal-500/20">
+                    GET STARTED NOW
+                </button>
+                <div class="flex items-center gap-4 bg-white border border-slate-200 px-6 py-4 rounded-2xl shadow-sm">
+                    <div class="text-left leading-none border-r border-slate-200 pr-5">
+                        <div class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Local Reach</div>
+                        <div class="text-xs font-bold text-teal-600">मराठी | हिंदी | EN</div>
+                    </div>
+                    <div class="text-left leading-none">
+                        <div class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Clinical Safety</div>
+                        <div class="text-xs font-bold text-indigo-700">99.9% Uptime</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clinical Context Floaters -->
+        <div class="hidden lg:block absolute left-20 bottom-32 floating">
+            <div class="glass p-5 rounded-2xl border-l-4 border-teal-600 flex items-center gap-4 shadow-xl">
+                <div class="w-12 h-12 rounded-full bg-teal-50 flex items-center justify-center text-teal-600 text-xl">
+                    <i class="fa-solid fa-user-md"></i>
+                </div>
+                <div>
+                    <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Digital MD</div>
+                    <div class="text-sm font-bold text-slate-800">Triage Expert</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hidden lg:block absolute right-20 top-40 floating" style="animation-delay: -3.5s;">
+            <div class="glass p-5 rounded-2xl border-l-4 border-indigo-700 flex items-center gap-4 shadow-xl">
+                <div class="w-12 h-12 rounded-full bg-indigo-50 flex items-center justify-center text-white text-xl">
+                    <i class="fa-solid fa-microscope"></i>
+                </div>
+                <div>
+                    <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Lab AI</div>
+                    <div class="text-sm font-bold text-slate-800">Report Analysis</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Metrics -->
+    <section id="impact" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="impact-card">
+                <div class="text-3xl font-black text-teal-600 mb-1">70%</div>
+                <div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Cost Reduction</div>
+                <p class="text-[10px] text-slate-400 mt-2">Via Generic Medicine Intelligence</p>
+            </div>
+            <div class="impact-card" style="border-left-color: #1e40af;">
+                <div class="text-3xl font-black text-indigo-800 mb-1">100%</div>
+                <div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Transparency</div>
+                <p class="text-[10px] text-slate-400 mt-2">Real-time Sheet-to-Store Sync</p>
+            </div>
+            <div class="impact-card" style="border-left-color: #be123c;">
+                <div class="text-3xl font-black text-rose-700 mb-1">9+</div>
+                <div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Neural Agents</div>
+                <p class="text-[10px] text-slate-400 mt-2">Clinical Oversight 24/7</p>
+            </div>
+            <div class="impact-card" style="border-left-color: #b45309;">
+                <div class="text-3xl font-black text-amber-700 mb-1">Rural</div>
+                <div class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">First Strategy</div>
+                <p class="text-[10px] text-slate-400 mt-2">Native Language Empowerment</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace / Featured Medicines -->
+    <section id="store" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div class="max-w-xl">
+                <h2 class="text-4xl font-black mb-4 tracking-tight text-slate-900">Virtual <span class="text-teal-600">Pharmacy</span></h2>
+                <p class="text-slate-500 font-medium">Browse our inventory with AI-powered safety verification and verified clinical images.</p>
+            </div>
+            <button onclick="enterPortal('patient')" class="text-teal-600 font-black text-xs uppercase tracking-widest border-b-2 border-teal-600 pb-1 hover:text-teal-800 transition">BROWSE CATEGORIES</button>
+        </div>
+
+        <div id="featuredMeds" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+            <!-- Items loaded via script -->
+        </div>
+    </section>
+
+    <!-- Clinical Workflow / Trust Section -->
+    <section class="py-24 px-6 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-20">
+                <div class="flex-1">
+                    <h3 class="text-xs font-black text-teal-600 uppercase tracking-[0.4em] mb-4">Safety Protocol</h3>
+                    <h2 class="text-4xl font-black text-slate-800 mb-8 leading-tight">Clinical Decision <br>Support, Reimagined.</h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-full bg-teal-50 flex-shrink-0 flex items-center justify-center text-teal-600 border border-teal-100">
+                                <i class="fa-solid fa-1"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Decentralized Intelligence</h4>
+                                <p class="text-sm text-slate-500">Every prescription is analyzed by multiple specialized agents (Triage, Safety, and Pharmacist-AI) to ensure 100% decision redundancy.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-full bg-indigo-50 flex-shrink-0 flex items-center justify-center text-indigo-700 border border-indigo-100">
+                                <i class="fa-solid fa-2"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Human-in-the-Loop Design</h4>
+                                <p class="text-sm text-slate-500">The system flags critical cases directly to registered pharmacists on our network, bridging the gap between AI speed and human judgment.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-full bg-amber-50 flex-shrink-0 flex items-center justify-center text-amber-600 border border-amber-100">
+                                <i class="fa-solid fa-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Verified Logistics</h4>
+                                <p class="text-sm text-slate-500">From supplier to shelf, every batch is tracked via automated B2B bridges, ensuring no counterfeit medicine reaches the patient.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 w-full relative">
+                    <div class="bg-slate-50 rounded-[40px] p-4 border border-slate-200 shadow-2xl overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop" class="w-full h-[500px] object-cover rounded-[32px] group-hover:scale-105 transition duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-teal-900/60 to-transparent flex items-end p-10">
+                            <div>
+                                <div class="text-white text-2xl font-black italic mb-2">"Medical Ethics by Design"</div>
+                                <div class="text-teal-200 text-xs font-bold uppercase tracking-widest">Our Core Engineering Philosophy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section: Rural Empowerment -->
+    <section class="py-24 px-6 relative overflow-hidden bg-slate-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="flex-1">
+                <div class="w-16 h-16 bg-teal-500/10 rounded-2xl flex items-center justify-center text-teal-600 text-3xl mb-8 border border-teal-100">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </div>
+                <h2 class="text-5xl font-black mb-6 leading-tight text-slate-800">Healthcare for <br><span class="text-teal-600 italic">Every Tongue.</span></h2>
+                <p class="text-slate-500 text-lg font-medium leading-relaxed mb-8">
+                    PharmAI provides native voice consultation in <b>Marathi, Hindi, and English</b>. Our AI doesn't just translate; it understands cultural medical contexts, reaching the underserved 150M+ rural population.
+                </p>
+                <div class="flex gap-12">
+                    <div>
+                        <div class="text-3xl font-black text-slate-800">Voice-In</div>
+                        <div class="text-[10px] text-teal-600 font-black uppercase tracking-widest mt-1">Native Marathi AI</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-black text-slate-800">0.4s</div>
+                        <div class="text-[10px] text-teal-600 font-black uppercase tracking-widest mt-1">Response Latency</div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 w-full">
+                <div class="glass p-2 rounded-[40px] border border-white/10 relative">
+                    <div class="bg-slate-950 p-8 rounded-[32px] border border-white/5 shadow-2xl">
+                         <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center text-teal-400"><i class="fa-solid fa-microphone"></i></div>
+                            <div>
+                                <div class="text-xs font-bold text-white italic">"Mla don divsapasun khup tap aahe..."</div>
+                                <div class="text-[10px] text-gray-500 font-black">Patient Input (Marathi)</div>
+                            </div>
+                         </div>
+                         <div class="space-y-4">
+                            <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-teal-500 w-3/4 animate-pulse"></div>
+                            </div>
+                            <div class="bg-teal-500/10 p-4 rounded-xl border border-teal-500/20">
+                                <p class="text-xs text-teal-300 font-bold">Analysis: Viral Fever Detected. High Priority. Nearby pharmacy alerted.</p>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Features -->
+    <section id="features" class="py-24 px-6 bg-slate-50 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h3 class="text-[10px] font-black text-teal-600 uppercase tracking-[0.4em] mb-4">The Neural Hub</h3>
+                <h2 class="text-4xl font-black mb-6 text-slate-800">Agentic Orchestration. <br>Clinical Accuracy.</h2>
+                <div class="flex justify-center gap-3">
+                    <span class="px-4 py-1.5 bg-white border border-slate-200 rounded-lg text-[10px] font-black text-slate-400 tracking-widest uppercase">Llama 3.3 Versatile</span>
+                    <span class="px-4 py-1.5 bg-white border border-slate-200 rounded-lg text-[10px] font-black text-slate-400 tracking-widest uppercase">Gemini Pro 1.5</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center text-teal-600 text-2xl mb-8 border border-teal-100">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-slate-800">Symptom Triage AI</h4>
+                    <p class="text-slate-500 font-medium leading-relaxed text-sm">Automated patient intake system with immediate risk prioritization and clinical redirection.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-700 text-2xl mb-8 border border-indigo-100">
+                        <i class="fa-solid fa-shield-virus"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-slate-800">Interaction Guard</h4>
+                    <p class="text-slate-500 font-medium leading-relaxed text-sm">Enterprise-grade safety screening for drug-drug, drug-food, and lifestyle interactions.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600 text-2xl mb-8 border border-amber-100">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-slate-800">Supply Intelligence</h4>
+                    <p class="text-slate-500 font-medium leading-relaxed text-sm">Smart logistics bridge connecting chemists to regional suppliers for optimized stock levels.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600 text-2xl mb-8 border border-purple-100">
+                        <i class="fa-solid fa-vial-virus"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-slate-800">Composition Agent</h4>
+                    <p class="text-slate-500 font-medium leading-relaxed text-sm">Real-time molecular analysis of drugs, providing active salts, strengths, and clinical summaries.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-rose-50 rounded-2xl flex items-center justify-center text-rose-600 text-2xl mb-8 border border-rose-100">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-slate-800">Rural Language Assist</h4>
+                    <p class="text-slate-500 font-medium leading-relaxed text-sm">Bridging the rural gap with Marathi and Hindi support for symptom triage and medical consultations.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 text-2xl mb-8 border border-emerald-100">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-slate-800">Agentic Orchestration</h4>
+                    <p class="text-slate-500 font-medium leading-relaxed text-sm">Proprietary logic system that routes queries across Llama, Gemini, and Groq for fallback accuracy.</p>
+                </div>
+            </div>
+
+            <!-- Tech Stack Section -->
+            <div class="glass p-12 rounded-[40px] border border-white/5 text-center">
+                 <h4 class="text-xs font-black text-gray-500 uppercase tracking-[0.5em] mb-8">Stack Validation</h4>
+                 <div class="flex flex-wrap justify-center items-center gap-12 opacity-40 grayscale group-hover:grayscale-0 transition duration-500">
+                    <div class="flex items-center gap-2 font-black text-xl"><i class="fa-solid fa-bolt text-teal-400"></i> GROQ</div>
+                    <div class="flex items-center gap-2 font-black text-xl"><i class="fa-solid fa-gem text-indigo-400"></i> GEMINI</div>
+                    <div class="flex items-center gap-2 font-black text-xl"><i class="fa-solid fa-database text-amber-400"></i> G-SHEETS</div>
+                    <div class="flex items-center gap-2 font-black text-xl"><i class="fa-solid fa-magnifying-glass text-rose-400"></i> SERPER</div>
+                    <div class="flex items-center gap-2 font-black text-xl"><i class="fa-solid fa-microscope text-purple-400"></i> LANGFUSE</div>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="text-2xl font-black mb-6">PHARM<span class="text-teal-400">AI</span></div>
+                <p class="text-slate-500 font-medium max-w-sm mb-8">Built to revolutionize healthcare accessibility using Decentralized AI Agents.</p>
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-slate-500 hover:text-teal-400 transition cursor-pointer"><i class="fa-brands fa-github"></i></div>
+                    <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-slate-500 hover:text-teal-400 transition cursor-pointer"><i class="fa-brands fa-twitter"></i></div>
+                    <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-slate-500 hover:text-teal-400 transition cursor-pointer"><i class="fa-brands fa-linkedin"></i></div>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6">Explore Portals</h5>
+                <nav class="flex flex-col gap-4 text-xs font-bold text-slate-600">
+                    <a href="#" onclick="enterPortal('patient')" class="hover:text-teal-400 transition">Patient Dashboard</a>
+                    <a href="#" onclick="enterPortal('chemist')" class="hover:text-teal-400 transition">Chemist Store</a>
+                    <a href="#" onclick="enterPortal('supplier')" class="hover:text-teal-400 transition">Supplier HUD</a>
+                </nav>
+            </div>
+            <div class="text-xs font-bold">
+                 <h5 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-6">Credits</h5>
+                 <p class="text-slate-600 mb-2">Designed & Built by:</p>
+                 <p class="text-white text-md">OMKAR GATLEWAR</p>
+                 <p class="text-teal-500/50 mt-1 uppercase tracking-widest">2026 EDITION</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Multi-Theme Controller
+        function toggleMainTheme() {
+            const isDark = document.body.classList.toggle('dark');
+            localStorage.setItem('pharmai_theme', isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+        }
+
+        function updateThemeIcon(isDark) {
+            const icon = document.getElementById('themeIcon');
+            if (isDark) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Initialize Theme
+        (function() {
+            const savedTheme = localStorage.getItem('pharmai_theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.body.classList.add('dark');
+                updateThemeIcon(true);
+            }
+        })();
+
+        function enterPortal(role) {
+            document.body.style.opacity = '0';
+            document.body.style.transform = 'scale(0.98)';
+            document.body.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            setTimeout(() => {
+                window.location.href = `login.html?role=${role}`;
+            }, 600);
+        }
+
+        // AI-Dynamic Smart Image Library (REAL PHOTOS)
+        function getMedImage(category, name) {
+            if(!name) return 'https://images.unsplash.com/photo-1471864190281-ad5f023584a3?q=80&w=500&auto=format&fit=crop';
+            
+            // Proxy through server to get REAL photos from Serper/Google
+            return `/api/med-image?name=${encodeURIComponent(name)}`;
+        }
+
+        // Fetch Featured Medicines from Live API
+        async function fetchProducts() {
+            try {
+                const res = await fetch('/api/inventory');
+                const meds = await res.json();
+                const container = document.getElementById('featuredMeds');
+                
+                // Show top 4 meds as featured
+                const featured = meds.slice(0, 4);
+                
+                if (featured.length === 0) {
+                     container.innerHTML = '<div class="col-span-full text-center text-slate-600 py-10">No stock found in Google Sheets.</div>';
+                     return;
+                }
+
+                container.innerHTML = featured.map(med => `
+                    <div class="med-card group">
+                        <div class="h-56 relative overflow-hidden bg-slate-100">
+                             <img src="${getMedImage(med.category, med.name)}" 
+                                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?q=80&w=500&auto=format&fit=crop';"
+                                  class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-80 lg:opacity-40 group-hover:opacity-80 transition duration-500"></div>
+                             <div class="absolute bottom-4 left-4">
+                                <span class="bg-teal-600 text-[8px] font-black text-white px-3 py-1.5 rounded-full uppercase tracking-widest shadow-lg">
+                                    ${med.category || 'Medical Grade'}
+                                </span>
+                             </div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="font-bold text-slate-800 mb-2 line-clamp-1 group-hover:text-teal-600 transition text-lg">${med.name}</h4>
+                            <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-4">Lot ID: ${Math.random().toString(36).substring(7).toUpperCase()} • Verified Stock</p>
+                            <div class="flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-100 mt-2">
+                                <div class="text-xl font-black text-slate-900">₹${med.price}</div>
+                                <button onclick="enterPortal('patient')" class="px-5 py-2 rounded-xl bg-teal-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-teal-700 transition shadow-lg shadow-teal-500/10">
+                                    ADD TO CART
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.error("Failed to fetch featured meds", e);
+            }
+        }
+
+        window.onload = fetchProducts;
+    </script>
+</body>
+</html>

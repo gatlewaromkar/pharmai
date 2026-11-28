@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+
+# Secrets & Credentials (NEVER COMMIT)
+.env
+.env.*
+service-account.json
+LOGIN_CREDENTIALS.md
+
+# IDE, Agent & Workflow files
+.agents/
+.kilo/
+.vscode/
+public/.vscode/
+.antigravityignore
+public/*.n8n
+
+# Logs & Output files
+*.log
+*.txt
+
+# Test, Debug & Utility scripts
+test_*.js
+check_*.js
+verify_*.js
+debug_*.js
+audit_*.js
+list_*.js
+dump_users.js
+check.js
+checksheet.js
+checkusers*.js
+fetch_models.js
+fix_passwords.js
+get_full_error.js
+real_ai_test.js
+set_custom_password.js
+simple_test.js
+add_top_medicines.js
+MISSING_FUNCTIONS.js
+migrate.js
+
+# Temporary & extra data/docs
+temp*.json
+*_out*.json
+full_error.json
+gemini_models_list.json
+health_check_results.json
+history_sample.json
+inventory_*.json
+models_list.json
+tabs.json
+index-medisync.html
+*.csv
+*.md
+!README.md

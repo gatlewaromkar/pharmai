@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmAI — Supplier Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        if (!localStorage.getItem('pharmai_token') || localStorage.getItem('pharmai_role') !== 'supplier') {
+            window.location.href = 'index.html';
+        }
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .section { display:none; }
+        .section.active { display:block; animation: fadeUp 0.4s ease; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+        .stat-card { background:rgba(10,15,30,0.7); border:1px solid rgba(255,255,255,0.07); border-radius:18px; padding:20px; transition:all 0.3s; }
+        .stat-card:hover { transform:translateY(-3px); border-color:rgba(255,255,255,0.14); }
+        .nav-pill { padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; transition:all 0.2s; color:#64748b; display:flex; align-items:center; gap:8px; }
+        .nav-pill.active { background:rgba(251,191,36,0.1); color:#fbbf24; }
+        .nav-pill:hover:not(.active) { background:rgba(255,255,255,0.05); color:#cbd5e1; }
+        .input-dark { width:100%; padding:12px 16px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:12px; color:white; font-size:14px; outline:none; font-family:'Outfit',sans-serif; }
+        .input-dark:focus { border-color:rgba(251,191,36,0.5); box-shadow:0 0 0 3px rgba(251,191,36,0.08); }
+        .input-dark::placeholder { color:#334155; }
+        .result-box { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:16px; margin-top:12px; font-size:13px; color:#cbd5e1; line-height:1.7; max-height:250px; overflow-y:auto; }
+        .pill-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 20px; border-radius:20px; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s; border:none; color:white; }
+        .live-dot { width:6px; height:6px; border-radius:50%; background:#fbbf24; animation:pulse 1.5s infinite; box-shadow:0 0 6px rgba(251,191,36,0.5); display:inline-block; }
+        @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.5);opacity:0.6} }
+        .forecast-bar { height:24px; border-radius:8px; transition:width 1s ease; position:relative; display:flex; align-items:center; padding-left:8px; font-size:11px; font-weight:700; }
+    </style>
+</head>
+<body style="font-family:'Outfit',sans-serif; background:#020617; color:white;">
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="glass-sidebar w-60 flex-shrink-0 flex flex-col py-5 px-3 overflow-y-auto">
+        <!-- Logo -->
+        <div onclick="showSection('dashboard')" class="flex items-center gap-3 px-3 mb-6 pb-4 border-b border-white/5 cursor-pointer hover:opacity-80 transition no-underline group">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center font-black group-hover:scale-105 transition" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
+                <i class="fa-solid fa-truck-fast text-gray-900 text-sm"></i>
+            </div>
+            <div>
+                <div class="text-lg font-black text-white">Pharm<span class="text-yellow-400">AI</span></div>
+                <div class="text-[9px] text-gray-500 font-bold uppercase tracking-widest">Supplier Portal</div>
+            </div>
+        </div>
+        <div class="mx-2 mb-5 p-3 rounded-xl" style="background:rgba(251,191,36,0.06); border:1px solid rgba(251,191,36,0.15);">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-yellow-400 text-xs font-bold" style="background:rgba(251,191,36,0.15);" id="supInitials">S</div>
+                <div>
+                    <p class="text-sm font-bold text-white" id="supName">Supplier</p>
+                    <p class="text-[9px] text-yellow-400 font-bold uppercase">Supply Chain Partner</p>
+                </div>
+            </div>
+        </div>
+        <p class="text-[9px] font-black text-gray-600 uppercase tracking-widest px-3 mb-2">Management Tools</p>
+        <nav class="space-y-1 flex-1">
+            <div class="nav-pill active" onclick="showSection('dashboard')"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard</div>
+            <div class="nav-pill" onclick="showSection('forecast')"><i class="fa-solid fa-chart-line w-4 text-yellow-400"></i> Demand Forecast</div>
+            <div class="nav-pill" onclick="showSection('inventory')"><i class="fa-solid fa-boxes-stacked w-4 text-teal-400"></i> Stock Overview</div>
+            <div class="nav-pill" onclick="showSection('alerts')"><i class="fa-solid fa-triangle-exclamation w-4 text-rose-400"></i> Low Stock Alerts</div>
+            <div class="nav-pill" onclick="showSection('expiry')"><i class="fa-solid fa-hourglass-half w-4 text-orange-400"></i> Expiry Forecast</div>
+            <div class="nav-pill" onclick="showSection('orders')"><i class="fa-solid fa-truck-ramp-box w-4 text-indigo-400"></i> Retailer Orders</div>
+            <div class="nav-pill" onclick="showSection('distribution')"><i class="fa-solid fa-map-location-dot w-4 text-emerald-400"></i> Distribution Map</div>
+            <div class="nav-pill" onclick="showSection('revenue')"><i class="fa-solid fa-indian-rupee-sign w-4 text-purple-400"></i> Revenue</div>
+            
+            <p class="text-[9px] font-black text-gray-600 uppercase tracking-widest px-3 mb-2 mt-4">Chemist Bridge</p>
+            <div class="nav-pill" onclick="showSection('chemistConnect')"><i class="fa-solid fa-store w-4 text-emerald-400"></i> Chemist Connect</div>
+            
+            <a href="https://cloud.langfuse.com" target="_blank" class="nav-pill text-indigo-400 border border-indigo-500/20 mt-4 bg-indigo-500/5">
+                <i class="fa-solid fa-microscope w-4"></i> Trace Analytics
+            </a>
+        </nav>
+        <div class="mt-auto px-2 pt-4 border-t border-white/5">
+            <div class="nav-pill text-rose-400 hover:bg-rose-500/10" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket w-4"></i> Switch Role
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto" style="background:rgba(0,0,0,0.2);">
+        <header class="sticky top-0 z-50 flex justify-between items-center px-6 py-3 border-b border-white/5" style="background:rgba(2,6,23,0.9); backdrop-filter:blur(20px);">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="font-bold text-white">Supply Chain Intelligence</span>
+                    <span class="text-[9px] font-black px-2 py-0.5 rounded-full uppercase" style="background:rgba(251,191,36,0.1); color:#fbbf24; border:1px solid rgba(251,191,36,0.2);">
+                        <span class="live-dot" style="width:4px;height:4px;"></span> LIVE
+                    </span>
+                </div>
+                <p class="text-[10px] text-gray-500">AI-Powered Supply Chain Management</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="hidden md:flex items-center gap-2 rounded-xl px-3 py-2" style="background:rgba(251,191,36,0.1); border:1px solid rgba(251,191,36,0.2);">
+                    <i class="fa-solid fa-brain text-yellow-400 text-xs"></i>
+                    <span class="text-[10px] font-bold text-yellow-300">Groq AI · Active</span>
+                </div>
+                <span id="supClock" class="font-mono font-bold text-sm text-white"></span>
+            </div>
+        </header>
+
+        <div class="p-6 pb-20">
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="section active">
+                <div class="mb-6">
+                    <h2 class="text-3xl font-black mb-1">Supplier <span style="background:linear-gradient(135deg,#fbbf24,#f97316); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;">Command Center</span></h2>
+                    <p class="text-gray-500 text-sm">Real-time supply chain analytics powered by AI</p>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="stat-card" style="border-top:2px solid rgba(251,191,36,0.5);">
+                        <div class="text-yellow-400 text-2xl font-black" id="kpiProducts">--</div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase mt-1">Products Listed</div>
+                        <div class="mt-2 h-1 bg-white/5 rounded-full"><div class="h-full bg-yellow-400 rounded-full" style="width:82%"></div></div>
+                    </div>
+                    <div class="stat-card" style="border-top:2px solid rgba(251,113,133,0.5);">
+                        <div class="text-rose-400 text-2xl font-black" id="kpiLow">--</div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase mt-1">Low Stock Items</div>
+                        <div class="mt-2 h-1 bg-white/5 rounded-full"><div class="h-full bg-rose-400 rounded-full animate-pulse" style="width:25%"></div></div>
+                    </div>
+                    <div class="stat-card" style="border-top:2px solid rgba(16,185,129,0.5);">
+                        <div class="text-emerald-400 text-2xl font-black" id="kpiValue">--</div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase mt-1">Stock Value (₹K)</div>
+                        <div class="mt-2 h-1 bg-white/5 rounded-full"><div class="h-full bg-emerald-400 rounded-full" style="width:65%"></div></div>
+                    </div>
+                    <div class="stat-card" style="border-top:2px solid rgba(99,102,241,0.5);">
+                        <div class="text-indigo-400 text-2xl font-black" id="kpiExpiry">--</div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase mt-1">Expiring Soon</div>
+                        <div class="mt-2 h-1 bg-white/5 rounded-full"><div class="h-full bg-indigo-400 rounded-full animate-pulse" style="width:15%"></div></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="glass-panel p-5 rounded-2xl">
+                        <h3 class="font-bold mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-yellow-400"></i>
+                            AI Demand Forecast (Next 30 Days)
+                        </h3>
+                        <div class="space-y-3" id="forecastPreview">
+                            <div class="flex items-center gap-3"><span class="text-xs text-gray-500 italic">Predicting trends...</span></div>
+                        </div>
+                        <button onclick="showSection('forecast')" class="mt-4 text-xs text-yellow-400 hover:text-yellow-300 font-bold flex items-center gap-1">
+                            View Full Forecast <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="glass-panel p-5 rounded-2xl">
+                        <h3 class="font-bold mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-rose-400"></i>
+                            Critical Alerts
+                        </h3>
+                        <div id="criticalAlerts" class="space-y-2">
+                            <div class="flex items-center gap-2 text-gray-500 text-sm"><i class="fa-solid fa-spinner fa-spin"></i> Analyzing alerts...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTIONS -->
+            <section id="forecast" class="section">
+                <div class="mb-6">
+                    <button onclick="showSection('dashboard')" class="text-xs text-gray-500 hover:text-white mb-3 flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <h2 class="text-2xl font-black mb-1">📈 AI Demand <span class="text-yellow-400">Forecasting</span></h2>
+                    <p class="text-gray-500 text-sm">Predict which medicines will be in demand next 30 days</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl max-w-3xl">
+                    <div class="flex gap-3 mb-5">
+                        <div class="relative flex-1">
+                            <input type="text" id="forecastInput" class="input-dark w-full pr-10" placeholder="e.g., monsoon season, rainy weather filters">
+                            <button onclick="startVoiceInput('forecastInput')" class="absolute right-3 top-2.5 text-gray-500 hover:text-yellow-400">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                        </div>
+                        <button onclick="runForecast()" class="pill-btn" style="background:linear-gradient(135deg,#d97706,#b45309);">Predict Demand</button>
+                    </div>
+                    <div id="forecastResult" class="result-box hidden"></div>
+                </div>
+            </section>
+
+            <section id="inventory" class="section">
+                <div class="mb-6">
+                    <button onclick="showSection('dashboard')" class="text-xs text-gray-500 hover:text-white mb-3 flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <h2 class="text-2xl font-black mb-1">📦 Stock <span class="text-teal-400">Overview</span></h2>
+                    <p class="text-gray-500 text-sm">Real-time inventory from database</p>
+                </div>
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs uppercase text-gray-500 font-bold border-b border-white/5">
+                            <tr>
+                                <th class="px-5 py-4">Medicine</th>
+                                <th class="px-5 py-4 text-center">Stock</th>
+                                <th class="px-5 py-4 text-center">Status</th>
+                                <th class="px-5 py-4 text-right">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody id="supInventoryList" class="divide-y divide-white/5 text-gray-300"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="alerts" class="section">
+                <div class="mb-4 text-2xl font-black">🚨 Low Stock <span class="text-rose-400">Alerts</span></div>
+                <div id="alertsList" class="space-y-3 max-w-2xl"></div>
+            </section>
+
+            <section id="expiry" class="section">
+                <button onclick="runExpiry()" class="pill-btn mb-4 bg-orange-600">Analyze Expiry Dates</button>
+                <div id="expiryResult" class="result-box hidden"></div>
+            </section>
+
+            <section id="orders" class="section">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-black mb-1">📋 Incoming <span class="text-indigo-400">Retailer Orders</span></h2>
+                    <p class="text-gray-500 text-sm">Fulfill restock requests from Gatlewar Pharma and other chemists.</p>
+                </div>
+                <div id="incomingOrdersList" class="space-y-4">
+                    <div class="text-gray-500 italic p-6 text-center bg-white/5 rounded-3xl border border-dashed border-white/10">Scanning for new orders...</div>
+                </div>
+            </section>
+
+            <section id="chemistConnect" class="section">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-black mb-1">🏪 Chemist <span class="text-emerald-400">Network</span></h2>
+                    <p class="text-gray-500 text-sm">Active retailers connected to your supply node.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="glass-panel p-5 rounded-3xl border border-white/10 hover:border-emerald-500/30 transition">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-xl font-black">GP</div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-white">Gatlewar Pharma</h4>
+                                <p class="text-xs text-gray-500">Active · Pune, Maharashtra</p>
+                            </div>
+                            <span class="text-[9px] bg-emerald-500 text-black px-2 py-0.5 rounded font-black">CONNECTED</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-white/5 flex justify-between items-center">
+                            <span class="text-[10px] text-gray-500">Recent Order: 2 hours ago</span>
+                            <button onclick="showSection('orders')" class="text-[10px] text-emerald-400 font-bold">View Orders</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="distribution" class="section">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-black mb-1">🗺️ Distribution <span class="text-emerald-400">Map</span></h2>
+                    <p class="text-gray-500 text-sm">Real-time tracking of supply nodes and logistics routes.</p>
+                </div>
+                <div class="glass-panel p-1 rounded-3xl overflow-hidden h-[500px] border border-emerald-500/20 shadow-2xl">
+                    <div id="supplierMap" class="w-full h-full bg-slate-900"></div>
+                </div>
+            </section>
+
+            <section id="revenue" class="section">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-black mb-1">💰 Revenue <span class="text-purple-400">Analytics</span></h2>
+                    <p class="text-gray-500 text-sm">B2B sales performance and financial forecasts.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="glass-panel p-6 rounded-3xl">
+                        <canvas id="revenueChart" height="250"></canvas>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="stat-card border-l-4 border-purple-500">
+                            <p class="text-[10px] text-gray-500 font-bold uppercase">Average Order Value</p>
+                            <h4 class="text-2xl font-black">₹42.5K</h4>
+                        </div>
+                        <div class="stat-card border-l-4 border-emerald-500">
+                            <p class="text-[10px] text-gray-500 font-bold uppercase">Payment Collection</p>
+                            <h4 class="text-2xl font-black">94.2%</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- Logistics AI Widget -->
+<div id="chatWidget" class="fixed bottom-6 right-6 z-50 hidden" style="width:360px;">
+    <div class="glass-panel border border-yellow-500/30 rounded-2xl overflow-hidden shadow-2xl">
+        <div class="flex items-center justify-between px-4 py-3 bg-black/40 border-b border-white/5">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-truck-fast text-yellow-400"></i><span class="font-bold text-sm text-white">Logistics AI</span></div>
+            <button onclick="toggleChat()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="chatMessages" class="p-4 space-y-3 overflow-y-auto" style="height:320px; font-size:13px; background:rgba(2,6,23,0.95);">
+            <div class="bg-white/5 p-3 rounded-xl text-gray-300">👋 Welcome! I am your **Supply Chain Assistant**. How can I help?</div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="preFillChat('Show demand forecast')" class="text-[10px] bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 px-2 py-1 rounded">Demand Forecast</button>
+                <button onclick="preFillChat('Check warehouse status')" class="text-[10px] bg-teal-500/10 border border-teal-500/20 text-teal-400 px-2 py-1 rounded">Warehouse Status</button>
+            </div>
+        </div>
+        <div class="p-3 bg-black/60 flex gap-2">
+            <div class="relative flex-1">
+                <input id="chatInput" type="text" class="bg-white/5 border border-white/10 rounded-xl text-white text-xs w-full p-2 pr-10 outline-none" placeholder="Ask AI..." onkeydown="if(event.key==='Enter') sendChat()">
+                <button onclick="startVoiceInput('chatInput')" class="absolute right-3 top-1.5 text-gray-500 hover:text-yellow-400">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+            </div>
+            <button onclick="sendChat()" class="p-2 bg-yellow-600 rounded-xl text-white flex-shrink-0"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+        </div>
+    </div>
+</div>
+<button onclick="toggleChat()" class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-yellow-600 text-white shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition z-40"><i class="fa-solid fa-brain text-xl"></i></button>
+
+<script>
+    const DISCLAIMER_HTML = `
+        <div class="ai-disclaimer">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <p><b>Decision Warning:</b> Forecasting is AI-generated for informational purposes. This is <b>NOT</b> clinical or business financial advice. Always verify with actual market data.</p>
+        </div>
+    `;
+    window.onload = () => { if (!localStorage.getItem('pharmai_token')) { window.location.href = 'index.html'; } else { init(); } };
+    function init() { 
+        loadInventory(); 
+        setInterval(() => { document.getElementById('supClock').textContent = new Date().toLocaleTimeString('en-IN'); }, 1000); 
+
+        // Auto-open master chat for guidance
+        setTimeout(() => {
+            const widget = document.getElementById('chatWidget');
+            if (widget && widget.classList.contains('hidden')) toggleChat();
+        }, 1000);
+
+        // AUTOMATION: Proactive Demand Forecasting
+        setTimeout(() => {
+            document.getElementById('forecastInput').value = "Analyze general seasonal demand for nearby pharmacies";
+            runForecast();
+        }, 3000);
+    }
+    function showSection(id) { 
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); 
+        const target = document.getElementById(id);
+        if(target) target.classList.add('active'); 
+        
+        document.querySelectorAll('.nav-pill').forEach(n => { 
+            n.classList.remove('active'); 
+            if(n.getAttribute('onclick')?.includes(`'${id}'`)) n.classList.add('active'); 
+        }); 
+
+        // Auto-minimize chatbot
+        const chat = document.getElementById('chatWidget');
+        if(chat && !chat.classList.contains('hidden')) {
+            chat.classList.add('hidden');
+        }
+
+        if (id === 'distribution') setTimeout(initSupplierMap, 300);
+        if (id === 'revenue') setTimeout(initRevenueChart, 300);
+    }
+    function toggleChat() { document.getElementById('chatWidget').classList.toggle('hidden'); }
+    function preFillChat(m) { document.getElementById('chatInput').value = m; sendChat(); }
+
+    function startVoiceInput(inputId) {
+        if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+            alert("Voice to text is not supported in your browser.");
+            return;
+        }
+        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new Recognition();
+        recognition.lang = 'en-IN';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        const btn = event.currentTarget;
+        const originalIcon = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-yellow-500"></i>';
+
+        recognition.start();
+
+        recognition.onresult = (event) => {
+            const text = event.results[0][0].transcript;
+            const input = document.getElementById(inputId);
+            input.value = text;
+            input.dispatchEvent(new Event('input'));
+        };
+
+        recognition.onend = () => { btn.innerHTML = originalIcon; };
+        recognition.onerror = (event) => { btn.innerHTML = originalIcon; };
+    }
+
+    async function sendChat() {
+        const input = document.getElementById('chatInput');
+        const box = document.getElementById('chatMessages');
+        const msg = input.value.trim(); if(!msg) return; input.value = '';
+        box.innerHTML += `<div class="flex justify-end"><div class="bg-yellow-500/20 p-2 rounded-xl text-yellow-300">${msg}</div></div>`;
+        box.innerHTML += `<div id="typing" class="text-gray-500 italic text-[11px] animate-pulse">Analyzing...</div>`;
+        box.scrollTop = box.scrollHeight;
+        try {
+            const r = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({message: msg, role: 'supplier' }) });
+            const d = await r.json(); document.getElementById('typing')?.remove();
+            
+            let aiMsgHtml = `<div class="bg-white/5 p-3 rounded-xl text-gray-300">${d.reply.replace(/\n/g,'<br>')}</div>`;
+            box.innerHTML += aiMsgHtml;
+
+            if(d.route) box.innerHTML += `<button onclick="showSection('${d.route}'); toggleChat()" class="mt-2 text-[10px] bg-yellow-500 text-black px-3 py-1 rounded-lg">${d.suggest_action || 'Open Agent'}</button>`;
+        } catch(e) { document.getElementById('typing')?.remove(); box.innerHTML += `<div class="text-rose-400">Error</div>`; }
+        box.scrollTop = box.scrollHeight;
+    }
+
+    async function loadInventory() {
+        try {
+            const r = await fetch('/api/inventory');
+            const items = await r.json();
+            const low = items.filter(i => (Number(i.qty)||0) < 50);
+            const value = items.reduce((a, b) => a + ((Number(b.qty)||0)*(Number(b.price)||0)), 0);
+            document.getElementById('kpiProducts').textContent = items.length;
+            document.getElementById('kpiLow').textContent = low.length;
+            document.getElementById('kpiValue').textContent = (value/1000).toFixed(1);
+            
+            const tbody = document.getElementById('supInventoryList');
+            tbody.innerHTML = items.slice(0,30).map(i => {
+                const q = Number(i.qty)||0;
+                const status = q < 20 ? 'Critical' : (q < 50 ? 'Low' : 'OK');
+                const badge = q < 20 ? 'bg-rose-500/20 text-rose-400' : (q < 50 ? 'bg-yellow-500/20 text-yellow-400' : 'bg-teal-500/20 text-teal-400');
+                return `<tr class="border-b border-white/5 group">
+                    <td class="px-5 py-3 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg overflow-hidden border border-white/10">
+                            <img src="/api/med-image?name=${encodeURIComponent(i.name)}" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-medium text-white">${i.name}</span>
+                    </td>
+                    <td class="px-5 py-3 text-center font-bold font-mono">${q}</td>
+                    <td class="px-5 py-3 text-center"><span class="text-[9px] px-2 py-0.5 rounded-full ${badge}">${status}</span></td>
+                    <td class="px-5 py-3 text-right text-teal-400 font-bold">₹${i.price}</td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('alertsList').innerHTML = low.length ? low.map(i => `
+                <div class="p-4 bg-rose-500/10 border border-rose-500/20 rounded-xl flex justify-between items-center">
+                    <div><p class="font-bold text-white">${i.name}</p><p class="text-xs text-gray-400">Stock: ${i.qty}</p></div>
+                    <span class="text-[10px] bg-rose-500 text-white px-2 py-1 rounded">CRITICAL</span>
+                </div>`).join('') : '<p class="text-emerald-400 text-sm">All levels normal.</p>';
+
+            document.getElementById('forecastPreview').innerHTML = items.slice(0,5).map(i => `
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-gray-400 w-28 truncate">${i.name}</span>
+                    <div class="flex-1 bg-white/5 rounded-full h-4 overflow-hidden"><div class="h-full bg-yellow-500" style="width:${Math.random()*60+30}%"></div></div>
+                </div>`).join('');
+
+            loadIncomingOrders();
+        } catch(e) { console.error(e); }
+    }
+
+    async function loadIncomingOrders() {
+        try {
+            const r = await fetch('/api/get-orders');
+            const orders = await r.json();
+            const list = document.getElementById('incomingOrdersList');
+            if(!list) return;
+            if(orders.length === 0) { list.innerHTML = '<div class="text-gray-500 italic p-10 text-center">No pending orders.</div>'; return; }
+            list.innerHTML = orders.reverse().map(o => `
+                <div class="glass-panel p-6 rounded-3xl border border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-black text-indigo-400 uppercase tracking-widest">${o.id}</span>
+                            <span class="px-2 py-0.5 bg-indigo-500/10 text-indigo-400 text-[10px] rounded-full border border-indigo-500/20">${o.status}</span>
+                        </div>
+                        <h4 class="font-bold text-white">${o.retailer}</h4>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            ${o.items.map(i => `<span class="bg-white/5 px-2 py-1 rounded-lg text-xs text-gray-400 border border-white/5">${i.name} (${i.qty})</span>`).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        ${o.status === 'Pending' ? `<button onclick="fulfillOrder('${o.id}')" class="pill-btn bg-indigo-500 text-white shadow-lg">Fulfill & Deliver</button>` : `<span class="text-xs font-bold text-teal-400"><i class="fa-solid fa-circle-check"></i> Dispatched</span>`}
+                    </div>
+                </div>
+            `).join('');
+        } catch(e) {}
+    }
+
+    async function fulfillOrder(id) {
+        try {
+            const r = await fetch('/api/fulfill-order', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ orderId: id }) });
+            if(r.ok) { alert('Order dispatched!'); loadInventory(); }
+        } catch(e) {}
+    }
+
+    async function runForecast() {
+        const el = document.getElementById('forecastResult'); el.classList.remove('hidden'); 
+        el.innerHTML = '<div class="flex items-center gap-2 text-yellow-500 font-bold animate-pulse"><i class="fa-solid fa-brain"></i> Analyzing Market Trends with Gemini & Groq...</div>';
+        try {
+            const r = await fetch('/api/expiry-forecast', { 
+                method:'POST', 
+                headers:{'Content-Type':'application/json'}, 
+                body: JSON.stringify({context: document.getElementById('forecastInput').value}) 
+            });
+            const d = await r.json();
+            el.innerHTML = `
+                <div class="space-y-4">
+                    <div class="p-4 bg-yellow-500/5 border border-yellow-500/20 rounded-xl">
+                        <p class="text-xs font-black text-yellow-500 uppercase tracking-widest mb-2">AI Demand Prediction</p>
+                        <p class="text-white text-sm leading-relaxed">${d.forecast}</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="p-3 bg-white/5 rounded-xl border border-white/10">
+                            <p class="text-[10px] text-gray-500 font-black uppercase mb-2">Supply Chain Tip</p>
+                            <p class="text-xs text-yellow-300">${d.supply_chain_tip}</p>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl border border-white/10">
+                            <p class="text-[10px] text-gray-500 font-black uppercase mb-2">Risk Score</p>
+                            <p class="text-lg font-black text-white">${d.risk_score} <span class="text-[10px] text-gray-600">/ 10</span></p>
+                        </div>
+                    </div>
+                    ${DISCLAIMER_HTML}
+                </div>
+            `;
+        } catch(e) { el.innerHTML = '<p class="text-rose-500">Analysis Failed.</p>'; }
+    }
+    async function runExpiry() {
+        const el = document.getElementById('expiryResult'); el.classList.remove('hidden'); el.innerHTML = 'Analyzing Stock Aging...';
+        try {
+            const r = await fetch('/api/expiry-forecast', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({}) });
+            const d = await r.json(); 
+            el.innerHTML = `
+                <div class="space-y-2">
+                    <p class="text-xs font-bold text-gray-400 mb-2">Urgent Actions Required:</p>
+                    ${d.critical_actions.map(a => `
+                        <div class="flex justify-between items-center p-3 bg-rose-500/5 border border-rose-500/10 rounded-lg">
+                            <span class="text-xs font-bold text-white">${a.item}</span>
+                            <span class="text-[10px] bg-rose-500/20 text-rose-400 px-2 py-0.5 rounded uppercase font-black">${a.action}</span>
+                        </div>
+                    `).join('')}
+                    <p class="text-[10px] text-gray-500 mt-4 italic">${d.forecast.substring(0, 100)}...</p>
+                    ${DISCLAIMER_HTML}
+                </div>
+            `;
+        } catch(e) { el.innerHTML = 'Error'; }
+    }
+    async function runOrderSuggestions() {
+        const el = document.getElementById('ordersResult'); el.classList.remove('hidden'); el.innerHTML = 'Calculating Optimal Reorder...';
+        try {
+            const r = await fetch('/api/smart-savings', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({medicines: 'Indian top selling drugs low stock'}) });
+            const d = await r.json(); 
+            el.innerHTML = `
+                <div class="space-y-3">
+                    <p class="text-xs font-bold text-gray-400">Inventory Optimization Tip:</p>
+                    <div class="p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-xs text-indigo-100">
+                        ${d.tip || "Maintain safety filters for fast-moving items."}
+                    </div>
+                    <p class="text-[10px] text-gray-500 italic mt-2">Potential Savings on Restock: ${d.total_savings || "N/A"}</p>
+                    ${DISCLAIMER_HTML}
+                </div>
+            `;
+        } catch(e) { el.innerHTML = 'Error'; }
+    }
+
+    let mapInstance, chartInstance;
+    function initSupplierMap() {
+        if(mapInstance) return;
+        mapInstance = L.map('supplierMap').setView([18.5204, 73.8567], 12);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(mapInstance);
+        const icon = L.divIcon({ className:'custom-div-icon', html:`<div class="w-4 h-4 rounded-full bg-yellow-400 border-2 border-white shadow-lg animate-pulse"></div>` });
+        L.marker([18.5204, 73.8567], {icon}).addTo(mapInstance).bindPopup("<b>Main Hub (Pune)</b>").openPopup();
+    }
+
+    function initRevenueChart() {
+        if(chartInstance) return;
+        const canvas = document.getElementById('revenueChart');
+        if(!canvas) return;
+        const ctx = canvas.getContext('2d');
+        chartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Weekly B2B Revenue',
+                    data: [65000, 59000, 80000, 81000, 56000, 55000, 40000],
+                    borderColor: '#fbbf24',
+                    backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { 
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b', font: { size: 10 } } },
+                    x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 10 } } }
+                }
+            }
+        });
+    }
+</script>
+
+<script>
+    // ==========================================
+    // VOICE AI ASSISTANT - SUPPLIER PORTAL
+    // ==========================================
+    let recognition = null;
+    let voiceAssistantActive = false;
+    let voiceLang = localStorage.getItem('pharmai_voice_lang') || 'en-IN';
+    let voiceHistory = [];
+
+    function setVoiceLang(lang) {
+        voiceLang = lang;
+        localStorage.setItem('pharmai_voice_lang', lang);
+        document.querySelectorAll('.lang-card').forEach(b => b.classList.remove('active-lang-card'));
+        document.querySelector('[data-lang="'+lang+'"]')?.classList.add('active-lang-card');
+        
+        if(voiceAssistantActive && recognition) {
+            recognition.stop(); 
+            setTimeout(() => initVoiceListen(lang), 300);
+        } else {
+            initVoiceListen(lang);
+        }
+    }
+
+    function startVoiceAssistant() {
+        if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) { 
+            alert("Voice not supported. Please use Chrome."); 
+            return; 
+        }
+        const overlay = document.getElementById('voiceOverlay');
+        const selector = document.getElementById('voiceLanguageSelector');
+        const listener = document.getElementById('voiceListenerUI');
+
+        // If open, toggle start/stop
+        if (!overlay.classList.contains('hidden')) {
+            if (voiceAssistantActive) {
+                stopVoiceRecognition();
+            } else {
+                initVoiceListen(voiceLang);
+            }
+            return;
+        }
+
+        overlay.classList.remove('hidden'); overlay.classList.add('flex');
+        selector.classList.remove('hidden');
+        listener.classList.add('hidden');
+        voiceAssistantActive = false;
+        document.querySelectorAll('.lang-card').forEach(b => b.classList.remove('active-lang-card'));
+        document.querySelector('[data-lang="'+voiceLang+'"]')?.classList.add('active-lang-card');
+    }
+
+    function stopVoiceRecognition() {
+        voiceAssistantActive = false;
+        if(recognition) { 
+            try { recognition.onend = null; recognition.stop(); } catch(e){} 
+        }
+        document.getElementById('voiceStatus').textContent = 'Voice Paused';
+        document.getElementById('voicePulse').classList.remove('animate-ping');
+        document.getElementById('voiceAssistantBtn').classList.remove('voice-active-glow');
+        
+        const ctrlBtn = document.getElementById('voiceControlBtn');
+        if (ctrlBtn) {
+            ctrlBtn.innerHTML = 'Start Listening';
+            ctrlBtn.onclick = () => initVoiceListen(voiceLang);
+            ctrlBtn.classList.remove('bg-rose-500/10', 'border-rose-500/20', 'text-rose-400');
+            ctrlBtn.classList.add('bg-amber-500/10', 'border-amber-500/20', 'text-amber-400');
+        }
+    }
+
+    function initVoiceListen(lang) {
+        const selector = document.getElementById('voiceLanguageSelector');
+        const listener = document.getElementById('voiceListenerUI');
+        const statusText = document.getElementById('voiceStatus');
+        const transcriptText = document.getElementById('voiceTranscript');
+        const pulseRing = document.getElementById('voicePulse');
+        const micBtn = document.getElementById('voiceAssistantBtn');
+
+        selector.classList.add('hidden');
+        listener.classList.remove('hidden');
+
+        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new Recognition();
+        recognition.lang = lang; 
+        recognition.interimResults = true; 
+        recognition.continuous = false;
+
+        var labels = {'en-IN':'🎤 Collecting Data (English)...','hi-IN':'🎤 डेटा संकलन (हिंदी)...','mr-IN':'🎤 माहिती संकलन (मराठी)...'};
+        statusText.textContent = labels[lang] || labels['en-IN'];
+        transcriptText.textContent = 'Speak command...';
+        transcriptText.style.fontStyle = 'italic';
+        transcriptText.style.color = 'rgba(251,191,36,0.5)';
+
+        pulseRing.classList.add('animate-ping');
+        micBtn.classList.add('voice-active-glow');
+        voiceAssistantActive = true;
+
+        const ctrlBtn = document.getElementById('voiceControlBtn');
+        if (ctrlBtn) {
+            ctrlBtn.innerHTML = 'Stop';
+            ctrlBtn.onclick = stopVoiceRecognition;
+            ctrlBtn.classList.remove('bg-amber-500/10', 'border-amber-500/20', 'text-amber-400');
+            ctrlBtn.classList.add('bg-rose-500/10', 'border-rose-500/20', 'text-rose-400');
+        }
+
+        recognition.start();
+
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            transcriptText.textContent = '"' + transcript + '"';
+            transcriptText.style.color = '#fff';
+            transcriptText.style.fontStyle = 'normal';
+            if (event.results[0].isFinal) {
+                statusText.textContent = 'Analyzing...';
+                pulseRing.classList.remove('animate-ping');
+                setTimeout(() => { processVoiceCommand(transcript.trim()); }, 400);
+            }
+        };
+
+        recognition.onend = () => {
+            if (voiceAssistantActive) {
+                pulseRing.classList.remove('animate-ping');
+                micBtn.classList.remove('voice-active-glow');
+                if(transcriptText.textContent === 'Speak command...') {
+                    statusText.textContent = 'Standby. Click to resume.';
+                }
+            }
+        };
+
+        recognition.onerror = (e) => {
+            pulseRing.classList.remove('animate-ping');
+            voiceAssistantActive = false;
+        };
+    }
+
+    function cancelVoiceAssistant() {
+        voiceAssistantActive = false;
+        voiceHistory = [];
+        if (recognition) { try { recognition.onend = null; recognition.stop(); } catch(e){} }
+        document.getElementById('voiceOverlay').classList.add('hidden');
+        document.getElementById('voiceOverlay').classList.remove('flex');
+        document.getElementById('voiceAssistantBtn').classList.remove('voice-active-glow');
+        if(window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+    function processVoiceCommand(text) {
+        console.log('Voice Command:', text);
+        const restart = function() {
+            if (voiceAssistantActive) {
+                document.getElementById('voiceStatus').textContent = 'Continuing...';
+                setTimeout(() => initVoiceListen(voiceLang), 400);
+            }
+        };
+
+        // Supplier-specific keyword matching
+        if (_mi(text,['forecast','demand','prediction','predict','trend','future demand'])) { showSection('forecast'); _vf('Demand Forecast opened.', restart); return; }
+        if (_mi(text,['inventory','stock','stock overview','check stock','medicines'])) { showSection('inventory'); _vf('Stock Overview opened.', restart); return; }
+        if (_mi(text,['alert','low stock','warning','critical','shortage'])) { showSection('alerts'); _vf('Low Stock Alerts opened.', restart); return; }
+        if (_mi(text,['expiry','expire','expired','expiration','shelf life'])) { showSection('expiry'); _vf('Expiry Forecast opened.', restart); return; }
+        if (_mi(text,['order','retailer orders','pending order','new order','incoming'])) { showSection('orders'); _vf('Retailer Orders opened.', restart); return; }
+        if (_mi(text,['distribution','map','delivery zone','route','logistics','supply map'])) { showSection('distribution'); _vf('Distribution Map opened.', restart); return; }
+        if (_mi(text,['revenue','income','earning','profit','money','sales data','financial'])) { showSection('revenue'); _vf('Revenue Dashboard opened.', restart); return; }
+        if (_mi(text,['chemist','connect','retailer','bridge','chemist connect'])) { showSection('chemistConnect'); _vf('Chemist Connect opened.', restart); return; }
+        if (_mi(text,['dashboard','home','main','overview'])) { showSection('dashboard'); _vf('Dashboard opened.', restart); return; }
+        
+        // AI BRAIN FALLBACK
+        document.getElementById('voiceStatus').textContent = 'Synthesizing...';
+        aiVoiceIntent(text);
+    }
+    async function aiVoiceIntent(text) {
+        try {
+            var r = await fetch('/api/voice-intent', { 
+                method:'POST', 
+                headers:{'Content-Type':'application/json'}, 
+                body:JSON.stringify({command:text, role:'supplier', history: voiceHistory}) 
+            });
+            var d = await r.json();
+            
+            voiceHistory.push({ role: 'user', message: text });
+            voiceHistory.push({ role: 'assistant', message: d.feedback });
+            if(voiceHistory.length > 10) voiceHistory.shift();
+
+            var continuousCallback = function() {
+                if (voiceAssistantActive) {
+                    document.getElementById('voiceStatus').textContent = 'Continuing...';
+                    setTimeout(() => initVoiceListen(voiceLang), 400);
+                }
+            };
+
+            showSection(d.target);
+            _vf(d.feedback, continuousCallback);
+        } catch(e) {
+            showSection('dashboard');
+            _vf('Analysis complete. Showing status.');
+        }
+    }
+    function _mi(t,kw){return kw.some(function(k){return t.includes(k);});}
+    function _vf(message,callback){
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+        var toast=document.createElement('div');
+        toast.className='fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-6 py-3 rounded-2xl text-sm font-bold text-white shadow-2xl animate__animated animate__fadeInDown';
+        toast.style.cssText='background:linear-gradient(135deg,#f59e0b,#f97316);border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(20px);';
+        toast.innerHTML='<i class="fa-solid fa-microphone-lines mr-2"></i>'+ (message.length > 50 ? message.substring(0, 50) + '...' : message);
+        document.body.appendChild(toast);
+        setTimeout(function(){toast.classList.remove('animate__fadeInDown');toast.classList.add('animate__fadeOutUp');setTimeout(function(){toast.remove();},500);},3000);
+        
+        if(window.speechSynthesis){
+            setTimeout(() => {
+                var u=new SpeechSynthesisUtterance(message);
+                u.lang=voiceLang||'en-IN';
+                const voices = window.speechSynthesis.getVoices();
+                const desi = voices.find(v => (v.lang.includes('-IN') || v.lang.includes('hi-')) && 
+                    (v.name.toLowerCase().includes('india') || v.name.toLowerCase().includes('hindi') || v.name.toLowerCase().includes('google')));
+                if(desi) u.voice = desi;
+                u.rate=1.05;
+                if(callback){
+                    let handled = false;
+                    u.onend = () => { if(!handled){ handled=true; setTimeout(callback, 500); } };
+                    setTimeout(() => { if(!handled){ handled=true; callback(); } }, 6000);
+                }
+                window.speechSynthesis.speak(u);
+            }, 250);
+        } else if(callback) setTimeout(callback,800);
+    }
+    async function speakText(text, lang) {
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        if(window.speechSynthesis) window.speechSynthesis.cancel();
+        try {
+            var res = await fetch('/api/tts', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:text,lang:lang||'en-IN'}) });
+            if(res.ok) { var blob = await res.blob(); var url = URL.createObjectURL(blob); currentAudio = new Audio(url); currentAudio.play(); return; }
+        } catch(e) {}
+        if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-IN';u.rate=0.9;window.speechSynthesis.speak(u);}
+    }
+    function speakResponse(btnEl,text){
+        if(!text||text.length<5) return;
+        var clean=text.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().substring(0,800);
+        var icon=btnEl?btnEl.querySelector('i'):null;
+        if(icon) icon.className='fa-solid fa-spinner fa-spin';
+        speakText(clean,'en-IN').then(function(){if(icon) icon.className='fa-solid fa-volume-high';}).catch(function(){if(icon) icon.className='fa-solid fa-volume-high';});
+    }
+</script>
+
+<!-- FLOATING VOICE ASSISTANT BUTTON -->
+<button id="voiceAssistantBtn" onclick="startVoiceAssistant()" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center text-white text-xl shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 group" style="background:linear-gradient(135deg,#f59e0b,#f97316);box-shadow:0 0 30px rgba(245,158,11,0.4),0 10px 40px rgba(249,115,22,0.3);" title="Voice AI Assistant">
+    <i class="fa-solid fa-microphone-lines group-hover:hidden"></i>
+    <i class="fa-solid fa-wand-magic-sparkles hidden group-hover:inline animate-pulse"></i>
+    <span class="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-[#020617] animate-pulse"></span>
+</button>
+
+<!-- VOICE LISTENING OVERLAY -->
+<div id="voiceOverlay" class="fixed inset-0 z-[99] hidden items-center justify-center p-6" style="background:rgba(2,6,23,0.96); backdrop-filter:blur(30px);">
+    <div class="w-full max-w-lg text-center">
+        <button onclick="cancelVoiceAssistant()" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-rose-500/20 hover:text-rose-400 transition-all duration-300">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+
+        <!-- 1. Selection State -->
+        <div id="voiceLanguageSelector" class="animate__animated animate__fadeIn">
+            <h2 class="text-3xl font-black mb-2 bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-orange-400">Logistics AI Voice</h2>
+            <p class="text-gray-500 text-sm mb-10">Select language for supply chain control</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+                <button onclick="setVoiceLang('en-IN')" data-lang="en-IN" class="lang-card p-6 rounded-3xl border-2 border-white/5 bg-white/5 hover:bg-amber-500/10 hover:border-amber-500/50 transition-all group">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition">🇬🇧</div>
+                    <div class="font-bold text-white mb-1">English</div>
+                    <div class="text-[10px] text-gray-500 uppercase font-black">Professional</div>
+                </button>
+                <button onclick="setVoiceLang('hi-IN')" data-lang="hi-IN" class="lang-card p-6 rounded-3xl border-2 border-white/5 bg-white/5 hover:bg-orange-500/10 hover:border-orange-500/50 transition-all group">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition">🇮🇳</div>
+                    <div class="font-bold text-white mb-1">हिंदी</div>
+                    <div class="text-[10px] text-gray-500 uppercase font-black">व्यापारिक</div>
+                </button>
+                <button onclick="setVoiceLang('mr-IN')" data-lang="mr-IN" class="lang-card p-6 rounded-3xl border-2 border-white/5 bg-white/5 hover:bg-yellow-500/10 hover:border-yellow-500/50 transition-all group">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition">🏳️</div>
+                    <div class="font-bold text-white mb-1">मराठी</div>
+                    <div class="text-[10px] text-gray-500 uppercase font-black">स्थानिक</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Listening State -->
+        <div id="voiceListenerUI" class="hidden animate__animated animate__zoomIn">
+            <div class="relative w-48 h-48 mx-auto mb-10">
+                <div id="voicePulse" class="absolute inset-0 rounded-full border-4 border-amber-500/30"></div>
+                <div class="absolute inset-4 rounded-full border-2 border-orange-500/20 animate-pulse"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-24 h-24 rounded-full flex items-center justify-center text-4xl text-white shadow-2xl" 
+                         style="background:linear-gradient(135deg,#f59e0b,#ea580c); box-shadow:0 0 80px rgba(245,158,11,0.6);">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <p id="voiceStatus" class="text-2xl font-black text-white mb-4">Listening...</p>
+            <div class="min-h-[80px] px-4">
+                <p id="voiceTranscript" class="text-amber-300 text-lg font-medium leading-relaxed"></p>
+            </div>
+            
+            <div class="mt-12 flex justify-center gap-4">
+                <button onclick="startVoiceAssistant()" class="px-8 py-3 rounded-2xl bg-white/5 border border-white/10 text-white font-bold hover:bg-white/10 transition">Change Mode</button>
+                <button id="voiceControlBtn" onclick="stopVoiceRecognition()" class="px-8 py-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 font-bold hover:bg-rose-500/20 transition">Stop</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .active-lang-card { background: rgba(245,158,11,0.15) !important; border-color: rgba(245,158,11,0.5) !important; transform: scale(1.05); }
+    .voice-active-glow { animation: voiceGlow 1.2s ease-in-out infinite alternate !important; }
+    @keyframes voiceGlow { 0% { filter: brightness(1); transform: scale(1); } 100% { filter: brightness(1.3); transform: scale(1.1); } }
+</style>
+</body>
+</html>
+

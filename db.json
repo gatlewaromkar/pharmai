@@ -1,0 +1,1159 @@
+{
+  "inventory": [
+    {
+      "name": "Aspirin",
+      "qty": 448,
+      "price": 12,
+      "expiry": "2026-12-01",
+      "category": "Analgesic",
+      "rx_required": false
+    },
+    {
+      "name": "Metformin",
+      "qty": 25,
+      "price": 55,
+      "expiry": "2025-05-15",
+      "category": "Antidiabetic",
+      "rx_required": true
+    },
+    {
+      "name": "Lisinopril",
+      "qty": 150,
+      "price": 85,
+      "expiry": "2026-08-20",
+      "category": "Antihypertensive",
+      "rx_required": true
+    },
+    {
+      "name": "Atorvastatin",
+      "qty": 10,
+      "price": 120,
+      "expiry": "2025-03-10",
+      "category": "Cholesterol",
+      "rx_required": true
+    },
+    {
+      "name": "Amoxicillin",
+      "qty": 300,
+      "price": 45,
+      "expiry": "2026-01-05",
+      "category": "Antibiotic",
+      "rx_required": true
+    },
+    {
+      "name": "Sildenafil",
+      "qty": 85,
+      "price": 250,
+      "expiry": "2027-02-14",
+      "category": "Men's Health",
+      "rx_required": true
+    },
+    {
+      "name": "Warfarin",
+      "qty": 200,
+      "price": 40,
+      "expiry": "2026-06-30",
+      "category": "Anticoagulant",
+      "rx_required": true
+    },
+    {
+      "name": "Digoxin",
+      "qty": 120,
+      "price": 110,
+      "expiry": "2025-09-12",
+      "category": "Heart Failure"
+    },
+    {
+      "name": "Paracetamol",
+      "qty": 500,
+      "price": 20,
+      "expiry": "2027-01-01",
+      "category": "Analgesic"
+    },
+    {
+      "name": "Cetirizine",
+      "qty": 100,
+      "price": 35,
+      "expiry": "2026-05-20",
+      "category": "Antihistamine"
+    },
+    {
+      "name": "Azithromycin",
+      "qty": 40,
+      "price": 90,
+      "expiry": "2025-11-15",
+      "category": "Antibiotic"
+    },
+    {
+      "name": "Pantoprazole",
+      "qty": 200,
+      "price": 80,
+      "expiry": "2026-10-10",
+      "category": "Antacid"
+    },
+    {
+      "name": "Crocin 650",
+      "qty": 80,
+      "price": 30,
+      "expiry": "2026-01-01",
+      "category": "Analgesic"
+    },
+    {
+      "name": "Dolo 650",
+      "qty": 400,
+      "price": 32,
+      "expiry": "2027-06-12",
+      "category": "Analgesic"
+    },
+    {
+      "name": "Combiflam",
+      "qty": 150,
+      "price": 45,
+      "expiry": "2025-12-15",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Augmentin 625",
+      "qty": 60,
+      "price": 220,
+      "expiry": "2025-09-20",
+      "category": "Antibiotic"
+    },
+    {
+      "name": "Pan D",
+      "qty": 120,
+      "price": 140,
+      "expiry": "2026-04-10",
+      "category": "Antacid"
+    },
+    {
+      "name": "Becosules",
+      "qty": 200,
+      "price": 42,
+      "expiry": "2026-11-30",
+      "category": "Vitamin"
+    },
+    {
+      "name": "Limcee",
+      "qty": 500,
+      "price": 25,
+      "expiry": "2025-08-15",
+      "category": "Vitamin C"
+    },
+    {
+      "name": "Shelcal 500",
+      "qty": 90,
+      "price": 110,
+      "expiry": "2027-01-20",
+      "category": "Calcium"
+    },
+    {
+      "name": "Montair LC",
+      "qty": 50,
+      "price": 180,
+      "expiry": "2025-07-25",
+      "category": "Antiallergic"
+    },
+    {
+      "name": "Allegra 120",
+      "qty": 40,
+      "price": 190,
+      "expiry": "2026-03-14",
+      "category": "Antiallergic"
+    },
+    {
+      "name": "Disprin",
+      "qty": 300,
+      "price": 10,
+      "expiry": "2025-06-05",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Gelusil",
+      "qty": 100,
+      "price": 130,
+      "expiry": "2026-02-28",
+      "category": "Antacid"
+    },
+    {
+      "name": "Digene",
+      "qty": 150,
+      "price": 145,
+      "expiry": "2026-09-10",
+      "category": "Antacid"
+    },
+    {
+      "name": "Omee",
+      "qty": 250,
+      "price": 55,
+      "expiry": "2025-10-12",
+      "category": "Antacid"
+    },
+    {
+      "name": "Vicks Action 500",
+      "qty": 100,
+      "price": 40,
+      "expiry": "2025-12-01",
+      "category": "Cold & Flu"
+    },
+    {
+      "name": "Volini Spray",
+      "qty": 30,
+      "price": 160,
+      "expiry": "2026-05-05",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Soframycin",
+      "qty": 80,
+      "price": 55,
+      "expiry": "2027-03-30",
+      "category": "Antibiotic Cream"
+    },
+    {
+      "name": "Betadin Ointment",
+      "qty": 60,
+      "price": 110,
+      "expiry": "2026-08-15",
+      "category": "Antiseptic"
+    },
+    {
+      "name": "Ascoril LS",
+      "qty": 50,
+      "price": 125,
+      "expiry": "2025-11-20",
+      "category": "Cough Syrup"
+    },
+    {
+      "name": "Benadryl",
+      "qty": 70,
+      "price": 130,
+      "expiry": "2026-01-10",
+      "category": "Cough Syrup"
+    },
+    {
+      "name": "Calpol 500",
+      "qty": 200,
+      "price": 15,
+      "expiry": "2026-07-01",
+      "category": "Analgesic"
+    },
+    {
+      "name": "Ecosprin 75",
+      "qty": 150,
+      "price": 18,
+      "expiry": "2027-04-12",
+      "category": "Heart Health"
+    },
+    {
+      "name": "Norflox 400",
+      "qty": 90,
+      "price": 70,
+      "expiry": "2025-09-05",
+      "category": "Antibiotic"
+    },
+    {
+      "name": "Telma 40",
+      "qty": 20,
+      "price": 220,
+      "expiry": "2026-02-18",
+      "category": "Hypertension"
+    },
+    {
+      "name": "Glycomet 500",
+      "qty": 150,
+      "price": 30,
+      "expiry": "2025-12-25",
+      "category": "Antidiabetic"
+    },
+    {
+      "name": "Synthroid",
+      "qty": 10,
+      "price": 150,
+      "expiry": "2025-06-30",
+      "category": "Thyroid"
+    },
+    {
+      "name": "Thyronorm 50",
+      "qty": 100,
+      "price": 180,
+      "expiry": "2026-11-10",
+      "category": "Thyroid"
+    },
+    {
+      "name": "Manforce",
+      "qty": 50,
+      "price": 250,
+      "expiry": "2027-05-05",
+      "category": "Sexual Health"
+    },
+    {
+      "name": "Unwanted 72",
+      "qty": 20,
+      "price": 100,
+      "expiry": "2026-01-20",
+      "category": "Contraceptive"
+    },
+    {
+      "name": "Electral Powder",
+      "qty": 200,
+      "price": 22,
+      "expiry": "2027-03-15",
+      "category": "ORS"
+    },
+    {
+      "name": "Glucon-D",
+      "qty": 150,
+      "price": 60,
+      "expiry": "2026-08-01",
+      "category": "Energy"
+    },
+    {
+      "name": "Wikoryl",
+      "qty": 100,
+      "price": 52,
+      "expiry": "2025-12-05",
+      "category": "Cold & Flu"
+    },
+    {
+      "name": "Sinarest",
+      "qty": 120,
+      "price": 60,
+      "expiry": "2026-02-14",
+      "category": "Cold & Flu"
+    },
+    {
+      "name": "Cheston Cold",
+      "qty": 80,
+      "price": 48,
+      "expiry": "2025-11-20",
+      "category": "Cold & Flu"
+    },
+    {
+      "name": "Grilinctus",
+      "qty": 90,
+      "price": 105,
+      "expiry": "2026-06-30",
+      "category": "Cough Syrup"
+    },
+    {
+      "name": "Alex Syrup",
+      "qty": 60,
+      "price": 115,
+      "expiry": "2027-01-10",
+      "category": "Cough Syrup"
+    },
+    {
+      "name": "Corex DX",
+      "qty": 50,
+      "price": 125,
+      "expiry": "2025-08-15",
+      "category": "Cough Syrup"
+    },
+    {
+      "name": "Asthalin Inhaler",
+      "qty": 40,
+      "price": 160,
+      "expiry": "2026-04-20",
+      "category": "Respiratory"
+    },
+    {
+      "name": "Budecort 200",
+      "qty": 30,
+      "price": 250,
+      "expiry": "2025-12-12",
+      "category": "Respiratory"
+    },
+    {
+      "name": "Foracort 200",
+      "qty": 35,
+      "price": 320,
+      "expiry": "2026-09-05",
+      "category": "Respiratory"
+    },
+    {
+      "name": "Dupaston",
+      "qty": 20,
+      "price": 650,
+      "expiry": "2027-03-15",
+      "category": "Hormonal"
+    },
+    {
+      "name": "Susten 200",
+      "qty": 25,
+      "price": 420,
+      "expiry": "2026-08-01",
+      "category": "Hormonal"
+    },
+    {
+      "name": "Meftal Spas",
+      "qty": 150,
+      "price": 48,
+      "expiry": "2027-05-10",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Cyclopam",
+      "qty": 140,
+      "price": 50,
+      "expiry": "2025-07-22",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Zerodol P",
+      "qty": 200,
+      "price": 65,
+      "expiry": "2026-11-30",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Zerodol SP",
+      "qty": 180,
+      "price": 110,
+      "expiry": "2026-10-15",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Hifenac P",
+      "qty": 120,
+      "price": 70,
+      "expiry": "2025-09-10",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Neurobion Forte",
+      "qty": 300,
+      "price": 35,
+      "expiry": "2026-01-20",
+      "category": "Vitamin"
+    },
+    {
+      "name": "Polybion",
+      "qty": 200,
+      "price": 40,
+      "expiry": "2025-06-15",
+      "category": "Vitamin"
+    },
+    {
+      "name": "Zincovit",
+      "qty": 250,
+      "price": 105,
+      "expiry": "2027-02-28",
+      "category": "Supplement"
+    },
+    {
+      "name": "A to Z Gold",
+      "qty": 150,
+      "price": 160,
+      "expiry": "2026-12-12",
+      "category": "Supplement"
+    },
+    {
+      "name": "Evion 400",
+      "qty": 400,
+      "price": 38,
+      "expiry": "2027-07-07",
+      "category": "Vitamin E"
+    },
+    {
+      "name": "Udiliv 300",
+      "qty": 50,
+      "price": 650,
+      "expiry": "2026-05-25",
+      "category": "Liver Health"
+    },
+    {
+      "name": "Liv 52",
+      "qty": 100,
+      "price": 140,
+      "expiry": "2028-01-01",
+      "category": "Liver Health"
+    },
+    {
+      "name": "Cremaffin",
+      "qty": 60,
+      "price": 210,
+      "expiry": "2025-11-10",
+      "category": "Laxative"
+    },
+    {
+      "name": "Dulcoflex",
+      "qty": 200,
+      "price": 12,
+      "expiry": "2026-03-30",
+      "category": "Laxative"
+    },
+    {
+      "name": "Kaymachurna",
+      "qty": 80,
+      "price": 95,
+      "expiry": "2027-04-15",
+      "category": "Ayurvedic"
+    },
+    {
+      "name": "Isabgol",
+      "qty": 100,
+      "price": 120,
+      "expiry": "2026-08-20",
+      "category": "Ayurvedic"
+    },
+    {
+      "name": "Eno",
+      "qty": 500,
+      "price": 8,
+      "expiry": "2026-12-30",
+      "category": "Antacid"
+    },
+    {
+      "name": "Volini Gel",
+      "qty": 90,
+      "price": 85,
+      "expiry": "2025-10-05",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Moov",
+      "qty": 100,
+      "price": 140,
+      "expiry": "2026-09-15",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Iodex",
+      "qty": 120,
+      "price": 45,
+      "expiry": "2027-01-01",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Zandu Balm",
+      "qty": 150,
+      "price": 40,
+      "expiry": "2028-02-10",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Otrivin",
+      "qty": 80,
+      "price": 55,
+      "expiry": "2025-12-20",
+      "category": "Nasal Drops"
+    },
+    {
+      "name": "Nasivion",
+      "qty": 70,
+      "price": 85,
+      "expiry": "2026-04-12",
+      "category": "Nasal Drops"
+    },
+    {
+      "name": "Ciplox Eye Drops",
+      "qty": 100,
+      "price": 20,
+      "expiry": "2025-06-30",
+      "category": "Eye Care"
+    },
+    {
+      "name": "Refresh Tears",
+      "qty": 50,
+      "price": 140,
+      "expiry": "2026-11-15",
+      "category": "Eye Care"
+    },
+    {
+      "name": "Candid Mouth Paint",
+      "qty": 60,
+      "price": 150,
+      "expiry": "2026-08-01",
+      "category": "Oral Care"
+    },
+    {
+      "name": "Hexidine",
+      "qty": 40,
+      "price": 180,
+      "expiry": "2025-09-25",
+      "category": "Oral Care"
+    },
+    {
+      "name": "Betadine Gargle",
+      "qty": 75,
+      "price": 220,
+      "expiry": "2027-03-05",
+      "category": "Oral Care"
+    },
+    {
+      "name": "Taxim O 200",
+      "qty": 80,
+      "price": 110,
+      "expiry": "2026-02-18",
+      "category": "Antibiotic"
+    },
+    {
+      "name": "Monocef O 200",
+      "qty": 90,
+      "price": 115,
+      "expiry": "2026-05-10",
+      "category": "Antibiotic"
+    },
+    {
+      "name": "Clavam 625",
+      "qty": 100,
+      "price": 200,
+      "expiry": "2026-07-20",
+      "category": "Antibiotic"
+    },
+    {
+      "name": "Moxikind CV 625",
+      "qty": 85,
+      "price": 190,
+      "expiry": "2025-12-15",
+      "category": "Antibiotic"
+    },
+    {
+      "name": "Rablet D",
+      "qty": 120,
+      "price": 130,
+      "expiry": "2027-01-25",
+      "category": "Antacid"
+    },
+    {
+      "name": "Cyra D",
+      "qty": 110,
+      "price": 40,
+      "expiry": "2026-04-18",
+      "category": "Antacid"
+    },
+    {
+      "name": "Aciloc 150",
+      "qty": 200,
+      "price": 35,
+      "expiry": "2025-11-05",
+      "category": "Antacid"
+    },
+    {
+      "name": "Zinetac 150",
+      "qty": 50,
+      "price": 30,
+      "expiry": "2025-08-20",
+      "category": "Antacid"
+    },
+    {
+      "name": "Unienzyme",
+      "qty": 130,
+      "price": 65,
+      "expiry": "2026-10-12",
+      "category": "Digestion"
+    },
+    {
+      "name": "Aristozyme",
+      "qty": 80,
+      "price": 105,
+      "expiry": "2027-02-28",
+      "category": "Digestion"
+    },
+    {
+      "name": "Ondem",
+      "qty": 100,
+      "price": 50,
+      "expiry": "2026-06-15",
+      "category": "Antiemetic"
+    },
+    {
+      "name": "Voveran",
+      "qty": 150,
+      "price": 25,
+      "expiry": "2025-12-30",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Dynapar AQ",
+      "qty": 60,
+      "price": 30,
+      "expiry": "2026-05-20",
+      "category": "Pain Relief"
+    },
+    {
+      "name": "Pantocid 40",
+      "price": 150,
+      "qty": 200,
+      "category": "Acidity",
+      "rx_required": true,
+      "expiry": "2026-08-10"
+    },
+    {
+      "name": "Digene Syrup",
+      "price": 120,
+      "qty": 150,
+      "category": "Antacid",
+      "rx_required": false,
+      "expiry": "2027-02-28"
+    },
+    {
+      "name": "Azithral 500",
+      "price": 110,
+      "qty": 100,
+      "category": "Antibiotic",
+      "rx_required": true,
+      "expiry": "2026-04-12"
+    },
+    {
+      "name": "Crocin Advance",
+      "price": 25,
+      "qty": 600,
+      "category": "Fever",
+      "rx_required": false,
+      "expiry": "2027-01-15"
+    },
+    {
+      "name": "Saridon",
+      "price": 10,
+      "qty": 1000,
+      "category": "Headache",
+      "rx_required": false,
+      "expiry": "2026-12-01"
+    },
+    {
+      "name": "Augmentin 625 Duo",
+      "price": 200,
+      "qty": 120,
+      "category": "Antibiotic",
+      "rx_required": true,
+      "expiry": "2026-03-25"
+    },
+    {
+      "name": "Limcee (Vit C)",
+      "price": 35,
+      "qty": 700,
+      "category": "Supplements",
+      "rx_required": false,
+      "expiry": "2027-05-10"
+    },
+    {
+      "name": "Becosules Caps",
+      "price": 50,
+      "qty": 450,
+      "category": "Multivitamin",
+      "rx_required": false,
+      "expiry": "2026-11-22"
+    },
+    {
+      "name": "Metformin 500",
+      "price": 30,
+      "qty": 500,
+      "category": "Diabetes",
+      "rx_required": true,
+      "expiry": "2027-04-05"
+    },
+    {
+      "name": "Amlokind 5",
+      "price": 45,
+      "qty": 400,
+      "category": "Blood Pressure",
+      "rx_required": true,
+      "expiry": "2026-10-12"
+    },
+    {
+      "name": "Rosuvas 10",
+      "price": 180,
+      "qty": 150,
+      "category": "Cholesterol",
+      "rx_required": true,
+      "expiry": "2026-07-28"
+    },
+    {
+      "name": "Omez 20",
+      "price": 60,
+      "qty": 280,
+      "category": "Gastro",
+      "rx_required": false,
+      "expiry": "2026-05-15"
+    },
+    {
+      "name": "Stelbid",
+      "price": 110,
+      "qty": 180,
+      "category": "Gastro",
+      "rx_required": true,
+      "expiry": "2025-11-30"
+    },
+    {
+      "name": "L-Hist Mont",
+      "price": 140,
+      "qty": 240,
+      "category": "Asthma/Allergy",
+      "rx_required": true,
+      "expiry": "2026-09-05"
+    },
+    {
+      "name": "Benadryl DR",
+      "price": 95,
+      "qty": 140,
+      "category": "Cough Syrup",
+      "rx_required": false,
+      "expiry": "2026-08-22"
+    },
+    {
+      "name": "Taxim-O 200",
+      "price": 105,
+      "qty": 190,
+      "category": "Antibiotic",
+      "rx_required": true,
+      "expiry": "2026-01-10"
+    },
+    {
+      "name": "Aricep 5",
+      "price": 350,
+      "qty": 80,
+      "category": "Alzheimer",
+      "rx_required": true,
+      "expiry": "2025-10-15"
+    },
+    {
+      "name": "Cebosh 200",
+      "price": 185,
+      "qty": 110,
+      "category": "Antibiotic",
+      "rx_required": true,
+      "expiry": "2026-04-20"
+    },
+    {
+      "name": "Dexorange",
+      "price": 155,
+      "qty": 150,
+      "category": "Anemia",
+      "rx_required": false,
+      "expiry": "2026-11-12"
+    },
+    {
+      "name": "Ezee 500",
+      "price": 125,
+      "qty": 90,
+      "category": "Antibiotic",
+      "rx_required": true,
+      "expiry": "2025-12-25"
+    },
+    {
+      "name": "Glynase 5",
+      "price": 28,
+      "qty": 380,
+      "category": "Diabetes",
+      "rx_required": true,
+      "expiry": "2026-08-05"
+    },
+    {
+      "name": "Arkamine",
+      "price": 65,
+      "qty": 210,
+      "category": "Blood Pressure",
+      "rx_required": true,
+      "expiry": "2026-10-30"
+    },
+    {
+      "name": "Atarax 25",
+      "price": 85,
+      "qty": 160,
+      "category": "Skin/Anxiety",
+      "rx_required": true,
+      "expiry": "2026-05-20"
+    },
+    {
+      "name": "Avil 25",
+      "price": 12,
+      "qty": 900,
+      "category": "Allergy",
+      "rx_required": false,
+      "expiry": "2027-01-31"
+    },
+    {
+      "name": "Bactive",
+      "price": 45,
+      "qty": 300,
+      "category": "Antiseptic",
+      "rx_required": false,
+      "expiry": "2026-07-15"
+    },
+    {
+      "name": "Betadine",
+      "price": 115,
+      "qty": 200,
+      "category": "Ointment",
+      "rx_required": false,
+      "expiry": "2027-04-10"
+    },
+    {
+      "name": "Brufen 400",
+      "price": 18,
+      "qty": 550,
+      "category": "Pain",
+      "rx_required": false,
+      "expiry": "2026-09-22"
+    },
+    {
+      "name": "Ciplox 500",
+      "price": 42,
+      "qty": 240,
+      "category": "Antibiotic",
+      "rx_required": true,
+      "expiry": "2026-08-11"
+    },
+    {
+      "name": "Deriphyllin",
+      "price": 35,
+      "qty": 400,
+      "category": "Asthma",
+      "rx_required": true,
+      "expiry": "2026-10-05"
+    },
+    {
+      "name": "Duphalac",
+      "price": 280,
+      "qty": 100,
+      "category": "Laxative",
+      "rx_required": false,
+      "expiry": "2027-02-12"
+    },
+    {
+      "name": "Enterogermina",
+      "price": 65,
+      "qty": 150,
+      "category": "Probiotic",
+      "rx_required": false,
+      "expiry": "2026-06-19"
+    },
+    {
+      "name": "Glycomet GP 1",
+      "price": 110,
+      "qty": 260,
+      "category": "Diabetes",
+      "rx_required": true,
+      "expiry": "2026-09-30"
+    },
+    {
+      "name": "Hifenac-P",
+      "price": 85,
+      "qty": 320,
+      "category": "Painkiller",
+      "rx_required": true,
+      "expiry": "2026-12-14"
+    },
+    {
+      "name": "Itaspor 100",
+      "price": 210,
+      "qty": 130,
+      "category": "Fungal",
+      "rx_required": true,
+      "expiry": "2026-05-25"
+    },
+    {
+      "name": "Livocet",
+      "price": 35,
+      "qty": 420,
+      "category": "Allergy",
+      "rx_required": false,
+      "expiry": "2027-01-05"
+    },
+    {
+      "name": "Mox 500",
+      "price": 95,
+      "qty": 280,
+      "category": "Antibiotic",
+      "rx_required": true,
+      "expiry": "2026-03-31"
+    }
+  ],
+  "sales": [],
+  "history": [
+    {
+      "id": 1768460424087,
+      "patient": "om",
+      "details": "Aspirin (2)",
+      "totalAmount": 24,
+      "timestamp": "2026-01-15T07:00:24.087Z"
+    },
+    {
+      "id": 1,
+      "patient": "Rahul Sharma",
+      "details": "Prescribed Amoxicillin 500mg for throat infection.",
+      "totalAmount": 450,
+      "timestamp": "2026-01-04T12:00:00Z"
+    },
+    {
+      "id": 2,
+      "patient": "Priya Patel",
+      "details": "Routine refill for Metformin 500mg.",
+      "totalAmount": 1100,
+      "timestamp": "2026-01-03T09:30:00Z"
+    },
+    {
+      "patient": "Omkar Gatlewar",
+      "email": "gatlewaromkar143@gmail.com",
+      "medicine": "NORSAN Omega-3 Total, Panthenol Spray, 46,3 mg/g Schaum zur Anwendung auf der Haut",
+      "item": "NORSAN Omega-3 Total, Panthenol Spray, 46,3 mg/g Schaum zur Anwendung auf der Haut",
+      "product name": "NORSAN Omega-3 Total, Panthenol Spray, 46,3 mg/g Schaum zur Anwendung auf der Haut",
+      "purchase date": "2026-03-01T07:28:47.672Z",
+      "timestamp": "2026-03-01T07:28:47.672Z",
+      "total": 87.9,
+      "total price": 87.9,
+      "amount": 87.9,
+      "details": "NORSAN Omega-3 Total, Panthenol Spray, 46,3 mg/g Schaum zur Anwendung auf der Haut (Marketplace Order)",
+      "status": "Paid"
+    },
+    {
+      "patient": "Omkar Gatlewar",
+      "email": "gatlewaromkar143@gmail.com",
+      "medicine": "Paracetamol",
+      "item": "Paracetamol",
+      "product name": "Paracetamol",
+      "purchase date": "2026-03-01T07:55:56.387Z",
+      "timestamp": "2026-03-01T07:55:56.387Z",
+      "total": 40,
+      "total price": 40,
+      "amount": 40,
+      "details": "Paracetamol (Marketplace Order)",
+      "status": "Paid"
+    },
+    {
+      "patient": "Omkar Gatlewar",
+      "email": "gatlewaromkar143@gmail.com",
+      "medicine": "Paracetamol apodiscounter 500 mg Tabletten",
+      "item": "Paracetamol apodiscounter 500 mg Tabletten",
+      "product name": "Paracetamol apodiscounter 500 mg Tabletten",
+      "purchase date": "2026-03-01T09:23:11.292Z",
+      "timestamp": "2026-03-01T09:23:11.292Z",
+      "total": 2.06,
+      "total price": 2.06,
+      "amount": 2.06,
+      "details": "Paracetamol apodiscounter 500 mg Tabletten (Marketplace Order)",
+      "status": "Paid"
+    },
+    {
+      "patient": "Omkar Gatlewar",
+      "email": "gatlewaromkar143@gmail.com",
+      "medicine": "Fexo Allegra 120, Wysolone, Paracetamol 650",
+      "item": "Fexo Allegra 120, Wysolone, Paracetamol 650",
+      "product name": "Fexo Allegra 120, Wysolone, Paracetamol 650",
+      "purchase date": "2026-03-03T08:10:48.292Z",
+      "timestamp": "2026-03-03T08:10:48.292Z",
+      "total": 300,
+      "total price": 300,
+      "amount": 300,
+      "details": "Fexo Allegra 120, Wysolone, Paracetamol 650 (Marketplace Order)",
+      "status": "Paid"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Dr. Amit Shah",
+      "email": "doctor@pharmai.com",
+      "phone": "9876543210",
+      "password": "$2b$10$P47XURvLNLVPQvjvkEzcJ.GzaYIWk9PQotBriFT7Dlvl2efnhefkC",
+      "role": "doctor"
+    },
+    {
+      "id": 2,
+      "name": "Rahul Sharma",
+      "email": "patient@pharmai.com",
+      "phone": "9876543211",
+      "password": "$2b$10$P47XURvLNLVPQvjvkEzcJ.GzaYIWk9PQotBriFT7Dlvl2efnhefkC",
+      "role": "patient"
+    },
+    {
+      "id": 3,
+      "name": "MedSupply Co",
+      "email": "supplier@pharmai.com",
+      "phone": "9876543212",
+      "password": "$2b$10$P47XURvLNLVPQvjvkEzcJ.GzaYIWk9PQotBriFT7Dlvl2efnhefkC",
+      "role": "supplier"
+    },
+    {
+      "id": 1767611717397,
+      "name": "Dr. Success",
+      "email": "success@pharmai.com",
+      "phone": "1231231234",
+      "password": "$2b$10$P47XURvLNLVPQvjvkEzcJ.GzaYIWk9PQotBriFT7Dlvl2efnhefkC",
+      "role": "doctor"
+    },
+    {
+      "id": 1775748271001,
+      "name": "Test Patient",
+      "email": "test@example.com",
+      "phone": "1234567890",
+      "password": "$2b$10$wpwnS6pvW7Y7mvLUgvn3eeiKeglCF51EI/JH9S2opbJBGbdp6SStO",
+      "role": "patient"
+    }
+
+  ],
+  "reminders": [
+    {
+      "timestamp": "1/3/2026, 10:34:24 am",
+      "patient": "Omkar Gatlewar",
+      "email": "gatlewaromkar143@gmail.com",
+      "medicine": "NORSAN Omega-3 Vegan",
+      "frequency": "Daily (Morning)",
+      "time": "10:36",
+      "duration": "1",
+      "status": "Active"
+    },
+    {
+      "timestamp": "1/3/2026, 10:54:36 am",
+      "patient": "Omkar Gatlewar",
+      "email": "gatlewaromkar143@gmail.com",
+      "medicine": "paracetanol",
+      "frequency": "Daily (Morning)",
+      "time": "10:55",
+      "duration": "7",
+      "status": "Active"
+    },
+    {
+      "timestamp": "1/3/2026, 11:14:15 am",
+      "patient": "Omkar Gatlewar",
+      "email": "omkarbijamwar1941@gmail.com",
+      "medicine": "aspirin",
+      "frequency": "Daily (Morning)",
+      "time": "08:00",
+      "duration": "7",
+      "status": "Active"
+    },
+    {
+      "timestamp": "1/3/2026, 11:14:24 am",
+      "patient": "Omkar Gatlewar",
+      "email": "omkarbijamwar1941@gmail.com",
+      "medicine": "aspirin",
+      "frequency": "Daily (Morning)",
+      "time": "11:15",
+      "duration": "7",
+      "status": "Active"
+    },
+    {
+      "timestamp": "1/3/2026, 12:18:35 pm",
+      "patient": "Omkar Gatlewar",
+      "email": "shubhammunde025@gmail.com",
+      "medicine": "aspirin",
+      "frequency": "Daily (Afternoon)",
+      "time": "12:19",
+      "duration": "7",
+      "status": "Active"
+    },
+    {
+      "timestamp": "1/3/2026, 1:04:01 pm",
+      "patient": "Omkar Gatlewar",
+      "email": "gatlewaromkar143@gmail.com",
+      "medicine": "aspirin",
+      "frequency": "Daily (Afternoon)",
+      "time": "13:04",
+      "duration": "7",
+      "status": "Active"
+    },
+    {
+      "timestamp": "1/3/2026, 2:02:45 pm",
+      "patient": "Omkar Gatlewar",
+      "email": "mundeshubham621@gmail.com",
+      "medicine": "paracetamol",
+      "frequency": "Daily (Morning)",
+      "time": "14:03",
+      "duration": "7",
+      "status": "Active"
+    }
+  ]
+}
